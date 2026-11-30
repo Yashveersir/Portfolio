@@ -441,7 +441,7 @@ export default function AIChatbot() {
     };
   };
 
-  const handleSendMessage = (textToSend?: string) => {
+  const handleSendMessage = async (textToSend?: string) => {
     const text = (textToSend || inputVal).trim();
     if (!text || isTyping) return;
 
@@ -456,19 +456,49 @@ export default function AIChatbot() {
     setInputVal('');
     setIsTyping(true);
 
-    // Realistic typing stream simulation
-    setTimeout(() => {
-      const response = generateAIResponse(text);
-      const aiMsg: ChatMessage = {
-        id: 'ai-' + Date.now(),
-        sender: 'ai',
-        text: response.text,
-        timestamp: 'Just now',
-        actions: response.actions
-      };
-      setMessages((prev) => [...prev, aiMsg]);
-      setIsTyping(false);
-    }, 450);
+    try {
+      // 1. Try Live Server AI (Groq primary -> Gemini fallback)
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          history: messages.map((m) => ({ sender: m.sender, text: m.text })),
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.reply) {
+          // Derive contextual actions based on text keywords
+          const localFallback = generateAIResponse(text);
+          const aiMsg: ChatMessage = {
+            id: 'ai-' + Date.now(),
+            sender: 'ai',
+            text: data.reply,
+            timestamp: 'Just now',
+            actions: localFallback.actions,
+          };
+          setMessages((prev) => [...prev, aiMsg]);
+          setIsTyping(false);
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn('Live API unavailable, using local intelligence engine:', err);
+    }
+
+    // 2. Seamless local fallback if live API is unavailable
+    const response = generateAIResponse(text);
+    const aiMsg: ChatMessage = {
+      id: 'ai-' + Date.now(),
+      sender: 'ai',
+      text: response.text,
+      timestamp: 'Just now',
+      actions: response.actions
+    };
+    setMessages((prev) => [...prev, aiMsg]);
+    setIsTyping(false);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
