@@ -9,7 +9,7 @@ import { ExternalLink } from 'lucide-react';
 
 function ExperienceItem({ exp, index, total }: { exp: any; index: number; total: number }) {
   const isEven = index % 2 === 0;
-  const isOngoing = exp.date.toLowerCase().includes('ongoing');
+  const isOngoing = exp.date.toLowerCase().includes('ongoing') || exp.date.toLowerCase().includes('present');
   
   const ref = useRef<HTMLDivElement>(null);
 

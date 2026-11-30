@@ -26,6 +26,63 @@ const Hero3D = dynamic(() => import('./Hero3D'), { ssr: false, loading: () => nu
 
 const spring = { stiffness: 38, damping: 20, mass: 0.9 };
 
+function MagneticButton({
+  children,
+  className = '',
+  href,
+  id,
+  target,
+  rel,
+  title,
+  style,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  href?: string;
+  id?: string;
+  target?: string;
+  rel?: string;
+  title?: string;
+  style?: React.CSSProperties;
+}) {
+  const btnRef = useRef<HTMLAnchorElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 220, damping: 16 });
+  const springY = useSpring(y, { stiffness: 220, damping: 16 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!btnRef.current) return;
+    const rect = btnRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set((e.clientX - centerX) * 0.3);
+    y.set((e.clientY - centerY) * 0.3);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.a
+      ref={btnRef}
+      id={id}
+      href={href}
+      target={target}
+      rel={rel}
+      title={title}
+      style={{ ...style, x: springX, y: springY }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={className}
+    >
+      {children}
+    </motion.a>
+  );
+}
+
 export default function Hero() {
   const { data } = usePortfolioData();
   const sectionRef = useRef<HTMLElement>(null);
@@ -211,46 +268,46 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* CTAs */}
+        {/* CTAs with Magnetic Physics */}
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap shrink-0">
-          <a
+          <MagneticButton
             id="hero-cta-work"
             href="#projects"
-            className="group inline-flex items-center gap-1.5 px-5 py-2.5 bg-[var(--text)] text-[#05070B] text-[9px] font-black uppercase tracking-[0.22em] transition-all duration-300 hover:bg-[var(--cyan)]"
+            className="group inline-flex items-center gap-1.5 px-5 py-2.5 bg-[var(--text)] text-[#05070B] text-[9px] font-black uppercase tracking-[0.22em] transition-colors duration-300 hover:bg-[var(--cyan)]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             Explore Work
             <span className="text-[11px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </a>
-          <a
+          </MagneticButton>
+          <MagneticButton
             id="hero-cta-contact"
             href="#contact"
-            className="inline-flex items-center px-5 py-2.5 border border-[rgba(248,250,252,0.16)] text-[var(--text-dim)] text-[9px] font-black uppercase tracking-[0.22em] transition-all duration-300 hover:border-[rgba(248,250,252,0.4)] hover:text-[var(--text)]"
+            className="inline-flex items-center px-5 py-2.5 border border-[rgba(248,250,252,0.16)] text-[var(--text-dim)] text-[9px] font-black uppercase tracking-[0.22em] transition-colors duration-300 hover:border-[rgba(248,250,252,0.4)] hover:text-[var(--text)]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             Contact
-          </a>
-          <a
+          </MagneticButton>
+          <MagneticButton
             id="hero-cta-view-resume"
             href={data?.resumeUrl || '/api/resume'}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 px-5 py-2.5 border border-[var(--cyan)]/30 text-[var(--cyan)] text-[9px] font-black uppercase tracking-[0.22em] transition-all duration-300 hover:bg-[var(--cyan)]/10 hover:border-[var(--cyan)]"
+            className="group inline-flex items-center gap-1.5 px-5 py-2.5 border border-[var(--cyan)]/30 text-[var(--cyan)] text-[9px] font-black uppercase tracking-[0.22em] transition-colors duration-300 hover:bg-[var(--cyan)]/10 hover:border-[var(--cyan)]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             View Resume
             <span className="text-[11px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </a>
-          <a
+          </MagneticButton>
+          <MagneticButton
             id="hero-cta-download-resume"
             href={`${data?.resumeUrl || '/api/resume'}?download=true`}
             target="_blank"
             rel="noopener noreferrer"
             title="Download PDF"
-            className="group flex items-center justify-center w-10 h-10 border border-[rgba(248,250,252,0.16)] text-white/70 hover:text-white hover:border-[rgba(248,250,252,0.4)] hover:bg-white/5 transition-all duration-300 ml-1"
+            className="group flex items-center justify-center w-10 h-10 border border-[rgba(248,250,252,0.16)] text-white/70 hover:text-white hover:border-[rgba(248,250,252,0.4)] hover:bg-white/5 transition-colors duration-300 ml-1"
           >
             <Download size={14} strokeWidth={2.5} className="group-hover:-translate-y-0.5 transition-transform duration-300" />
-          </a>
+          </MagneticButton>
         </div>
       </motion.div>
 

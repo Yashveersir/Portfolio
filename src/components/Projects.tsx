@@ -101,10 +101,22 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
 
       <div className={`w-full flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-12 lg:gap-0 relative z-10`} style={{ transformStyle: "preserve-3d" }}>
         
-        {/* Image Area - Professional sizing */}
+        {/* Image Area - Professional sizing with Live Architecture Badge */}
         <div className="w-full lg:w-[55%] relative aspect-video lg:aspect-[16/10] overflow-hidden rounded-2xl border border-white/5 bg-[#030509] shadow-2xl transition-transform duration-500 group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.8)]" style={{ transform: 'translateZ(30px)' }}>
            {/* Color shifting overlay */}
            <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10 pointer-events-none" />
+
+           {/* Live Architecture Badge */}
+           <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#04060C]/80 backdrop-blur-md border border-white/10 shadow-lg pointer-events-none">
+             <span className="w-1.5 h-1.5 rounded-full bg-[var(--cyan)] shadow-[0_0_8px_var(--cyan)] animate-pulse" />
+             <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-white/90 font-mono">
+               {project.slug === 'present-ai' ? 'AI Pipeline • WASM' :
+                project.slug === 'taskflow' ? 'Real-Time • WebSocket' :
+                project.slug === 'green-valley-farm' ? 'E-Commerce • OTP' :
+                'Financial API • ACID'}
+             </span>
+           </div>
+
            <motion.div style={{ scale: imgScale, y: imgY, transformOrigin: 'center' }} className="w-full h-[110%] absolute -top-[5%]">
              {project.images?.[0] ? (
                <Image 

@@ -36,11 +36,6 @@ export default function Home() {
     }
     requestAnimationFrame(raf);
 
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-    if (backendUrl) {
-      fetch(backendUrl).catch(() => {});
-    }
-
     return () => { lenis.destroy(); };
   }, []);
 
