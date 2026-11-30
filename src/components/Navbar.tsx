@@ -58,14 +58,14 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
       className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out ${
-        scrolled ? 'w-[90%] max-w-4xl' : 'w-full px-6 max-w-7xl'
+        scrolled ? 'w-[92%] max-w-5xl' : 'w-full px-6 max-w-7xl'
       }`}
       suppressHydrationWarning
     >
       <div
-        className={`flex items-center justify-between px-6 py-3.5 transition-all duration-500 ease-in-out ${
+        className={`flex items-center justify-between px-5 md:px-6 py-3 transition-all duration-500 ease-in-out ${
           scrolled
-            ? 'rounded-full border border-theme bg-theme-card/80 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.4)]'
+            ? 'rounded-full border border-theme bg-theme-card/90 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.4)]'
             : 'rounded-none border-transparent'
         }`}
       >
@@ -73,7 +73,7 @@ export default function Navbar() {
         <a
           href="/#hero"
           onClick={() => setOpen(false)}
-          className="text-sm font-black tracking-tight text-theme uppercase"
+          className="text-sm font-black tracking-tight text-theme uppercase shrink-0"
           style={{ fontFamily: 'var(--font-syne)', letterSpacing: '-0.02em' }}
           aria-label="Yashveer Singh — Home"
         >
@@ -81,7 +81,7 @@ export default function Navbar() {
         </a>
 
         {/* Availability badge — desktop */}
-        <div className="hidden lg:flex items-center gap-2 ml-6">
+        <div className="hidden xl:flex items-center gap-2 ml-4">
           <div className="relative flex items-center gap-2 border border-theme rounded-full px-3 py-1 bg-theme-card/50">
             <span className="relative flex w-1.5 h-1.5">
               <span className="radar-ring absolute inline-flex h-full w-full rounded-full bg-[var(--cyan)] opacity-60" />
@@ -97,7 +97,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7 ml-auto">
+        <div className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7 ml-auto shrink-0">
           {navLinks.map((link) => (
             <a
               key={link.id}
@@ -123,16 +123,17 @@ export default function Navbar() {
           {/* Quick Search / Command Palette trigger */}
           <button
             onClick={openCommandPalette}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-white/50 hover:text-white transition-all text-[10px] font-mono group"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-white/50 hover:text-white transition-all text-[10px] font-mono shrink-0 ml-1"
             aria-label="Open Command Palette (Ctrl+K)"
+            title="Search & Commands (Ctrl+K)"
           >
             <Search size={11} className="text-white/40 group-hover:text-[var(--cyan)] transition-colors" />
-            <kbd className="px-1 py-0.5 rounded bg-white/10 text-[9px] text-white/60 font-mono">⌘K</kbd>
+            <kbd className="px-1 py-0.2 rounded bg-white/10 text-[9px] text-white/60 font-mono">⌘K</kbd>
           </button>
         </div>
 
         {/* Mobile search & toggle */}
-        <div className="md:hidden flex items-center gap-1 ml-auto">
+        <div className="md:hidden flex items-center gap-1 ml-auto shrink-0">
           <button
             onClick={openCommandPalette}
             className="text-theme flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white/5 transition-colors"

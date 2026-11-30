@@ -67,9 +67,29 @@ export default function CommandPalette() {
     if (isOpen) {
       setQuery('');
       setSelectedIndex(0);
+      document.body.style.overflow = 'hidden';
+      const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
+      lenis?.stop();
       setTimeout(() => inputRef.current?.focus(), 50);
+    } else {
+      document.body.style.overflow = '';
+      const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
+      lenis?.start();
     }
+    return () => {
+      document.body.style.overflow = '';
+      const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
+      lenis?.start();
+    };
   }, [isOpen]);
+
+  // Keep selected item visible while navigating with arrow keys
+  useEffect(() => {
+    if (listRef.current && listRef.current.children[selectedIndex]) {
+      const activeEl = listRef.current.children[selectedIndex] as HTMLElement;
+      activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [selectedIndex]);
 
   const copyToClipboard = (text: string, label: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -296,7 +316,10 @@ export default function CommandPalette() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[150] flex items-start justify-center pt-24 md:pt-32 px-4 sm:px-6">
+        <div 
+          className="fixed inset-0 z-[150] flex items-start justify-center pt-20 md:pt-28 px-4 sm:px-6"
+          data-lenis-prevent="true"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -304,7 +327,7 @@ export default function CommandPalette() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setIsOpen(false)}
-            className="absolute inset-0 bg-[#020408]/80 backdrop-blur-xl"
+            className="absolute inset-0 bg-[#020408]/85 backdrop-blur-xl"
           />
 
           {/* Palette Dialog */}
@@ -313,7 +336,8 @@ export default function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ type: 'spring', damping: 28, stiffness: 350 }}
-            className="relative w-full max-w-2xl bg-[#050811]/95 border border-[var(--cyan)]/25 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_30px_rgba(34,211,238,0.15)] overflow-hidden flex flex-col"
+            data-lenis-prevent="true"
+            className="relative w-full max-w-2xl bg-[#050811] border border-[var(--cyan)]/35 rounded-3xl shadow-[0_30px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(34,211,238,0.2)] overflow-hidden flex flex-col"
           >
             {/* Subtle blueprint grid background */}
             <div className="absolute inset-0 blueprint-grid opacity-[0.03] pointer-events-none" />
@@ -338,7 +362,9 @@ export default function CommandPalette() {
             {/* Results list */}
             <div
               ref={listRef}
-              className="max-h-[380px] overflow-y-auto p-3 space-y-1 cert-scrollbar relative z-10"
+              data-lenis-prevent="true"
+              onWheel={(e) => e.stopPropagation()}
+              className="max-h-[380px] overflow-y-auto overscroll-contain p-3 space-y-1 cert-scrollbar relative z-10"
             >
               {filteredItems.length === 0 ? (
                 <div className="py-12 text-center text-white/40 text-sm font-dm-sans">

@@ -6,6 +6,7 @@ import { skillCategories as DEFAULT_SKILLS } from '@/lib/constants';
 import CharSplitHeading from './CharSplitHeading';
 import ScrambleBadge from './ScrambleBadge';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
+import { X } from 'lucide-react';
 
 // Replaced heavy canvas with a subtle CSS blueprint grid
 function CoreSystemBg() {
@@ -78,38 +79,50 @@ function ConstellationNode({
             initial={{ opacity: 0, y: isBottom ? 20 : -20, x: '-50%', scale: 0.9, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, x: '-50%', scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: isBottom ? 20 : -20, x: '-50%', scale: 0.9, filter: 'blur(10px)' }}
-            transition={{ delay: 0.4, type: 'spring', damping: 20, stiffness: 100 }}
-            className={`absolute ${isBottom ? 'bottom-full mb-6' : 'top-full mt-6'} left-1/2 w-[90vw] sm:w-[340px] bg-[#050914]/40 backdrop-blur-2xl border p-6 rounded-2xl shadow-2xl z-50 pointer-events-auto`}
+            transition={{ delay: 0.2, type: 'spring', damping: 20, stiffness: 120 }}
+            className={`absolute ${isBottom ? 'bottom-full mb-6' : 'top-full mt-6'} left-1/2 w-[90vw] sm:w-[360px] bg-[#070b19] border p-6 rounded-2xl shadow-[0_30px_70px_rgba(0,0,0,0.95)] z-50 pointer-events-auto`}
             style={{ 
-               borderColor: `${category.color}40`,
-               boxShadow: `0 30px 60px rgba(0,0,0,0.8), inset 0 0 0 1px ${category.color}20`,
+               borderColor: `${category.color || '#22d3ee'}60`,
+               boxShadow: `0 30px 70px rgba(0,0,0,0.95), 0 0 40px ${category.color || '#22d3ee'}20, inset 0 0 0 1px ${category.color || '#22d3ee'}30`,
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className={`absolute ${isBottom ? 'bottom-0' : 'top-0'} left-1/2 -translate-x-1/2 w-1/2 h-[2px]`} style={{ background: `linear-gradient(90deg, transparent, ${category.color}, transparent)` }} />
-            <div className={`absolute ${isBottom ? 'bottom-0' : 'top-0'} left-1/2 -translate-x-1/2 w-1/4 h-[10px] blur-[10px]`} style={{ background: category.color, opacity: 0.5 }} />
+            <div className={`absolute ${isBottom ? 'bottom-0' : 'top-0'} left-1/2 -translate-x-1/2 w-1/4 h-[10px] blur-[10px]`} style={{ background: category.color, opacity: 0.6 }} />
             
-            <div className="flex flex-col gap-6 relative z-10">
-               <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: 'var(--card-border)' }}>
-                 <h4 className="text-[12px] uppercase tracking-[0.3em] font-bold text-white/90" style={{ fontFamily: 'var(--font-mono)' }}>
+            <div className="flex flex-col gap-5 relative z-10">
+               <div className="flex items-center justify-between border-b pb-3 border-white/10">
+                 <h4 className="text-[12px] uppercase tracking-[0.25em] font-bold text-white font-mono flex items-center gap-2">
+                   <span className="w-2 h-2 rounded-full" style={{ background: category.color || '#22d3ee', boxShadow: `0 0 8px ${category.color || '#22d3ee'}` }} />
                    {category.title}
                  </h4>
-                 <div className="text-[10px] text-white/40 font-mono tracking-widest">
-                   [{category.skills?.length || 0} SYS]
+                 <div className="flex items-center gap-2.5">
+                   <span className="text-[10px] text-white/50 font-mono tracking-widest">
+                     [{category.skills?.length || 0} SYS]
+                   </span>
+                   <button
+                     onClick={(e) => {
+                       e.stopPropagation();
+                       setSelectedCategory(null);
+                     }}
+                     className="p-1 rounded-md text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+                     aria-label="Close"
+                   >
+                     <X size={14} />
+                   </button>
                  </div>
                </div>
                
                <div className="grid grid-cols-2 gap-2">
                 {category.skills?.map((s: any, idx: number) => (
                   <motion.div 
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + idx * 0.05 }}
+                    transition={{ delay: 0.1 + idx * 0.03 }}
                     key={s.name} 
-                    className="px-3 py-2 border border-white/5 bg-white/[0.02] hover:bg-white/[0.08] transition-colors rounded-lg text-[10px] uppercase tracking-widest text-[var(--text-dim)] flex items-center gap-2" 
-                    style={{ fontFamily: 'var(--font-mono)' }}
+                    className="px-3 py-2 border border-white/10 bg-[#0e162b] hover:bg-[#15203d] hover:border-white/20 transition-colors rounded-xl text-[10px] uppercase tracking-widest text-white/90 flex items-center gap-2 font-mono shadow-sm"
                   >
-                    <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: category.color, boxShadow: `0 0 5px ${category.color}` }} />
+                    <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: category.color, boxShadow: `0 0 6px ${category.color}` }} />
                     <span className="truncate">{s.name}</span>
                   </motion.div>
                 ))}
