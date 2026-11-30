@@ -366,7 +366,7 @@ export default function CommandPalette() {
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Type a command, project, skill, or press ESC..."
-                className="w-full bg-transparent text-white placeholder-white/40 text-sm md:text-base font-dm-sans focus:outline-none"
+                className="w-full bg-transparent text-white placeholder-white/40 text-sm md:text-base font-dm-sans border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 shadow-none ring-0"
               />
               <kbd className="hidden sm:inline-block px-2 py-0.5 rounded bg-white/10 text-[10px] text-white/50 font-mono tracking-widest uppercase">
                 ESC

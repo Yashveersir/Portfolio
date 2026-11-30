@@ -73,6 +73,14 @@ body {
   border-radius: 2px;
 }
 
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* ── Theme utility classes ── */
 .text-theme       { color: var(--text); }
 .text-theme-dim   { color: var(--text-dim); }

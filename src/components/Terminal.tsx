@@ -446,7 +446,7 @@ export default function Terminal() {
                     autoCorrect="off"
                     autoCapitalize="off"
                     spellCheck="false"
-                    className="flex-1 bg-transparent text-white focus:outline-none font-mono text-xs caret-[var(--cyan)]"
+                    className="flex-1 bg-transparent text-white border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 shadow-none ring-0 font-mono text-xs caret-[var(--cyan)]"
                   />
                   <CornerDownLeft size={12} className="text-white/30 shrink-0" />
                 </div>
