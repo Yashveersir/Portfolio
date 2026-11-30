@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import PageLoader from '@/components/PageLoader';
 import ThemeProvider from '@/components/ThemeProvider';
 import CommandPalette from '@/components/CommandPalette';
+import Terminal from '@/components/Terminal';
 import { ToastContainer } from '@/components/Toast';
 import { PortfolioProvider } from '@/hooks/usePortfolioData';
 import { Analytics } from "@vercel/analytics/next";
@@ -149,6 +150,7 @@ export default function RootLayout({
             <ScrollProgress />
             <Navbar />
             <CommandPalette />
+            <Terminal />
             <ToastContainer />
             <main id="main-content">{children}</main>
             <Footer />

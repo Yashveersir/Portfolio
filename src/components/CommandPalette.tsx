@@ -12,10 +12,12 @@ import {
   Compass, 
   Check, 
   ArrowRight,
-  Code2
+  Code2,
+  Terminal as TerminalIcon
 } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { toast } from './Toast';
+import { openTerminal } from './Terminal';
 
 interface CommandItem {
   id: string;
@@ -113,6 +115,18 @@ export default function CommandPalette() {
 
   const items: CommandItem[] = useMemo(() => [
     // Actions
+    {
+      id: 'action-terminal',
+      title: 'Open Developer Terminal',
+      category: 'Actions',
+      keywords: ['terminal', 'bash', 'cli', 'shell', 'neofetch', 'console'],
+      icon: TerminalIcon,
+      badge: '^`',
+      action: () => {
+        setIsOpen(false);
+        openTerminal();
+      },
+    },
     {
       id: 'action-resume',
       title: 'Download Resume (PDF)',
