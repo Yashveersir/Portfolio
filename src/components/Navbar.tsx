@@ -3,9 +3,11 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search } from 'lucide-react';
+import { Search, Sparkles, Terminal as TerminalIcon } from 'lucide-react';
 import { navLinks } from '@/lib/constants';
 import { openCommandPalette } from '@/components/CommandPalette';
+import { openAIChat } from '@/components/AIChatbot';
+import { openTerminal } from '@/components/Terminal';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -123,28 +125,30 @@ export default function Navbar() {
           {/* Quick Search / Command Palette trigger */}
           <button
             onClick={openCommandPalette}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-white/50 hover:text-white transition-all text-[10px] font-mono shrink-0 ml-1"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] hover:border-[var(--cyan)]/50 hover:bg-[var(--cyan)]/10 hover:shadow-[0_0_15px_rgba(34,211,238,0.2)] text-white/60 hover:text-white transition-all text-xs font-mono shrink-0 ml-2 group"
             aria-label="Open Command Palette (Ctrl+K)"
             title="Search & Commands (Ctrl+K)"
           >
-            <Search size={11} className="text-white/40 group-hover:text-[var(--cyan)] transition-colors" />
-            <kbd className="px-1 py-0.2 rounded bg-white/10 text-[9px] text-white/60 font-mono">⌘K</kbd>
+            <Search size={12} className="text-white/40 group-hover:text-[var(--cyan)] transition-colors" />
+            <span className="hidden lg:inline text-[11px] text-white/50 group-hover:text-white/80">Search</span>
+            <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-white/60 font-mono tracking-wider">⌘K</kbd>
           </button>
         </div>
 
         {/* Mobile search & toggle */}
-        <div className="md:hidden flex items-center gap-1 ml-auto shrink-0">
+        <div className="md:hidden flex items-center gap-2 ml-auto shrink-0">
           <button
             onClick={openCommandPalette}
-            className="text-theme flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white/5 transition-colors"
+            className="text-theme flex items-center justify-center w-9 h-9 rounded-full border border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 transition-colors"
             aria-label="Open search"
+            title="Search (Ctrl+K)"
           >
-            <Search size={16} className="text-white/70" />
+            <Search size={14} className="text-white/80" />
           </button>
 
           <button
             onClick={() => setOpen(!open)}
-            className="text-theme flex items-center justify-center w-11 h-11 -mr-2 rounded-lg"
+            className="text-theme flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white/5 transition-colors"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -176,7 +180,7 @@ export default function Navbar() {
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className="absolute left-0 top-[calc(100%+8px)] w-full border border-theme bg-[#04060C]/95 backdrop-blur-xl rounded-2xl md:hidden shadow-2xl overflow-hidden"
           >
-            <div className="flex flex-col items-center gap-5 py-8">
+            <div className="flex flex-col items-center gap-4 py-6 px-4">
               {navLinks.map((link) => (
                 <a
                   key={link.id}
@@ -191,7 +195,33 @@ export default function Navbar() {
                   {link.title}
                 </a>
               ))}
-              <div className="flex items-center gap-2 mt-2 px-4 py-2 border border-[var(--cyan)]/20 rounded-full bg-[var(--cyan)]/5">
+
+              {/* Mobile Quick Action Tools */}
+              <div className="w-full pt-4 mt-2 border-t border-white/10 flex items-center justify-center gap-2">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    openAIChat();
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[11px] font-mono hover:bg-purple-500/20 transition-all"
+                >
+                  <Sparkles size={12} className="text-purple-400" />
+                  <span>Ask AI</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    openTerminal();
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[var(--cyan)] text-[11px] font-mono hover:bg-[var(--cyan)]/20 transition-all"
+                >
+                  <TerminalIcon size={12} />
+                  <span>Terminal</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 mt-1 px-4 py-1.5 border border-[var(--cyan)]/20 rounded-full bg-[var(--cyan)]/5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--cyan)] animate-pulse" />
                 <span className="text-[9px] uppercase tracking-widest text-[var(--cyan)]" style={{ fontFamily: 'var(--font-mono)' }}>
                   Available for work

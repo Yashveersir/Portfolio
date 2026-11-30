@@ -9,6 +9,7 @@ import PageLoader from '@/components/PageLoader';
 import ThemeProvider from '@/components/ThemeProvider';
 import CommandPalette from '@/components/CommandPalette';
 import Terminal from '@/components/Terminal';
+import AIChatbot from '@/components/AIChatbot';
 import { ToastContainer } from '@/components/Toast';
 import { PortfolioProvider } from '@/hooks/usePortfolioData';
 import { Analytics } from "@vercel/analytics/next";
@@ -151,6 +152,7 @@ export default function RootLayout({
             <Navbar />
             <CommandPalette />
             <Terminal />
+            <AIChatbot />
             <ToastContainer />
             <main id="main-content">{children}</main>
             <Footer />

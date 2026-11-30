@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal as TerminalIcon, X, Minus, Square, CornerDownLeft, Sparkles } from 'lucide-react';
+import { Terminal as TerminalIcon, X, Minus, Square, CornerDownLeft, Sparkles, Bot } from 'lucide-react';
 import { toast } from './Toast';
+import { openAIChat } from './AIChatbot';
 
 interface HistoryItem {
   command: string;
@@ -96,6 +97,7 @@ export default function Terminal() {
       case 'help':
         output = (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs py-1">
+            <div><span className="text-purple-400 font-bold">ai [prompt]</span> - Launch Yashveer AI Copilot</div>
             <div><span className="text-[var(--cyan)] font-bold">neofetch</span> - System specs & developer profile</div>
             <div><span className="text-[var(--cyan)] font-bold">skills</span> - Categorized tech stack & tools</div>
             <div><span className="text-[var(--cyan)] font-bold">projects</span> - Production deployed systems</div>
@@ -108,6 +110,34 @@ export default function Terminal() {
             <div><span className="text-[var(--cyan)] font-bold">exit</span> - Close terminal window</div>
           </div>
         );
+        break;
+
+      case 'ai':
+      case 'ask':
+      case 'chat':
+        if (arg) {
+          openAIChat(arg);
+          output = (
+            <div className="space-y-1 text-purple-300">
+              <p className="flex items-center gap-2">
+                <Bot size={14} className="text-purple-400" />
+                <span>Routing query to <strong>Yashveer AI Copilot</strong>: &ldquo;{arg}&rdquo;</span>
+              </p>
+              <p className="text-white/40 text-[11px]">Opening AI Assistant window on the left...</p>
+            </div>
+          );
+        } else {
+          openAIChat();
+          output = (
+            <div className="space-y-1 text-purple-300">
+              <p className="flex items-center gap-2">
+                <Bot size={14} className="text-purple-400" />
+                <span>Opening <strong>Yashveer AI Copilot</strong>...</span>
+              </p>
+              <p className="text-white/40 text-[11px]">Chat window is active on the bottom-left dock.</p>
+            </div>
+          );
+        }
         break;
 
       case 'neofetch':
@@ -331,7 +361,7 @@ export default function Terminal() {
           onClick={() => setIsOpen((prev) => !prev)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--cyan)]/30 bg-[#04060C]/90 backdrop-blur-xl shadow-[0_10px_25px_rgba(0,0,0,0.6),0_0_15px_rgba(34,211,238,0.2)] hover:border-[var(--cyan)] text-white text-xs font-mono transition-all group"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--cyan)]/30 bg-[#04060C]/90 backdrop-blur-xl shadow-[0_10px_25px_rgba(0,0,0,0.6),0_0_15px_rgba(34,211,238,0.2)] hover:border-[var(--cyan)] hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] text-white text-xs font-mono transition-all group"
           aria-label="Toggle developer terminal (Ctrl + `)"
           title="Toggle Terminal (Ctrl + `)"
         >
@@ -456,13 +486,17 @@ export default function Terminal() {
               {/* Bottom Quick Command Pills */}
               <div className="relative z-10 px-4 py-2.5 border-t border-white/5 bg-black/40 flex items-center gap-2 overflow-x-auto scrollbar-hide text-[10px] font-mono select-none">
                 <span className="text-white/30 shrink-0 uppercase tracking-widest text-[9px]">Try:</span>
-                {['neofetch', 'skills', 'projects', 'experience', 'resume', 'contact', 'clear'].map((c) => (
+                {['neofetch', 'ai', 'skills', 'projects', 'experience', 'resume', 'contact', 'clear'].map((c) => (
                   <button
                     key={c}
                     onClick={() => executeCommand(c)}
-                    className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-white/60 hover:text-white transition-colors shrink-0"
+                    className={`px-2.5 py-1 rounded-lg border transition-colors shrink-0 ${
+                      c === 'ai'
+                        ? 'border-purple-500/40 bg-purple-500/15 text-purple-300 hover:bg-purple-500/30 hover:text-white'
+                        : 'border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-white/60 hover:text-white'
+                    }`}
                   >
-                    {c}
+                    {c === 'ai' ? '🤖 ai' : c}
                   </button>
                 ))}
               </div>

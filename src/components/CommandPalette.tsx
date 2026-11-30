@@ -13,11 +13,13 @@ import {
   Check, 
   ArrowRight,
   Code2,
-  Terminal as TerminalIcon
+  Terminal as TerminalIcon,
+  Sparkles
 } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { toast } from './Toast';
 import { openTerminal } from './Terminal';
+import { openAIChat } from './AIChatbot';
 
 interface CommandItem {
   id: string;
@@ -115,6 +117,18 @@ export default function CommandPalette() {
 
   const items: CommandItem[] = useMemo(() => [
     // Actions
+    {
+      id: 'action-ai',
+      title: 'Ask Yashveer AI Copilot',
+      category: 'Actions',
+      keywords: ['ai', 'chat', 'bot', 'assistant', 'copilot', 'ask', 'question', 'hire'],
+      icon: Sparkles,
+      badge: '^/',
+      action: () => {
+        setIsOpen(false);
+        openAIChat();
+      },
+    },
     {
       id: 'action-terminal',
       title: 'Open Developer Terminal',
