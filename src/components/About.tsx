@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import CharSplitHeading from './CharSplitHeading';
+import ScrambleBadge from './ScrambleBadge';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 
 const DEFAULT_STATS = [
@@ -137,9 +138,10 @@ export default function About() {
         >
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
-              / IDENTITY
-            </span>
+            <ScrambleBadge
+              text="/ IDENTITY"
+              className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono"
+            />
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
           <CharSplitHeading text="Architecting Digital Reality." fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />

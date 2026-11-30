@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from 'react';
 import { motion, useInView, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
+import ScrambleBadge from './ScrambleBadge';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 
 const DEFAULT_METRICS = [
@@ -181,9 +182,10 @@ export default function ByTheNumbers() {
         <div className="mb-16 md:mb-20 flex flex-col items-center text-center">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
-              / QUANTIFIED
-            </span>
+            <ScrambleBadge
+              text="/ QUANTIFIED"
+              className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono"
+            />
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-white" style={{ fontFamily: 'var(--font-syne)', letterSpacing: '-0.03em' }}>

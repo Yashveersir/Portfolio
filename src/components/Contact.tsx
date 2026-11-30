@@ -7,6 +7,8 @@ import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { Mail, ArrowRight, Loader2, CheckCircle2, XCircle } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import CharSplitHeading from './CharSplitHeading';
+import ScrambleBadge from './ScrambleBadge';
+import { toast } from './Toast';
 
 function Closing3DObject() {
   const mouseX = useMotionValue(0);
@@ -171,13 +173,16 @@ export default function Contact() {
 
       if (response.ok) {
         setSubmitStatus('success');
+        toast('Message Transmitted', 'Your message has been securely delivered to Yashveer.', 'success');
         (e.target as HTMLFormElement).reset();
         setName('');
       } else {
         setSubmitStatus('error');
+        toast('Transmission Failed', 'Please email work.yashveersingh@gmail.com directly.', 'info');
       }
     } catch (err) {
       setSubmitStatus('error');
+      toast('Network Error', 'Connection failed. Please reach out via email.', 'info');
     } finally {
       setIsSubmitting(false);
     }
@@ -203,9 +208,10 @@ export default function Contact() {
         <div className="flex flex-col items-center text-center mb-16 md:mb-20">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
-              / INITIATE CONTACT
-            </span>
+            <ScrambleBadge
+              text="/ INITIATE CONTACT"
+              className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono"
+            />
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
           <CharSplitHeading text="Let's build something great." fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />

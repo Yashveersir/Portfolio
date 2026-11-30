@@ -7,6 +7,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageLoader from '@/components/PageLoader';
 import ThemeProvider from '@/components/ThemeProvider';
+import CommandPalette from '@/components/CommandPalette';
+import { ToastContainer } from '@/components/Toast';
 import { PortfolioProvider } from '@/hooks/usePortfolioData';
 import { Analytics } from "@vercel/analytics/next";
 import Script from 'next/script';
@@ -146,6 +148,8 @@ export default function RootLayout({
             <CustomCursor />
             <ScrollProgress />
             <Navbar />
+            <CommandPalette />
+            <ToastContainer />
             <main id="main-content">{children}</main>
             <Footer />
           </div>

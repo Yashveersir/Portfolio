@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { skillCategories as DEFAULT_SKILLS } from '@/lib/constants';
 import CharSplitHeading from './CharSplitHeading';
+import ScrambleBadge from './ScrambleBadge';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 
 // Replaced heavy canvas with a subtle CSS blueprint grid
@@ -152,9 +153,10 @@ export default function Skills() {
         <div className="flex flex-col items-center text-center mb-14 md:mb-16 relative z-20">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
-              / TECH STACK
-            </span>
+            <ScrambleBadge
+              text="/ TECH STACK"
+              className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono"
+            />
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
           <CharSplitHeading text="Technology & Systems" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />

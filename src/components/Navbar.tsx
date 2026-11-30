@@ -3,7 +3,9 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Search } from 'lucide-react';
 import { navLinks } from '@/lib/constants';
+import { openCommandPalette } from '@/components/CommandPalette';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -117,15 +119,34 @@ export default function Navbar() {
               )}
             </a>
           ))}
+
+          {/* Quick Search / Command Palette trigger */}
+          <button
+            onClick={openCommandPalette}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-white/50 hover:text-white transition-all text-[10px] font-mono group"
+            aria-label="Open Command Palette (Ctrl+K)"
+          >
+            <Search size={11} className="text-white/40 group-hover:text-[var(--cyan)] transition-colors" />
+            <kbd className="px-1 py-0.5 rounded bg-white/10 text-[9px] text-white/60 font-mono">⌘K</kbd>
+          </button>
         </div>
 
-        {/* Mobile toggle — 44x44px accessible touch target */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="text-theme md:hidden flex items-center justify-center w-11 h-11 -mr-2 ml-auto rounded-lg"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
+        {/* Mobile search & toggle */}
+        <div className="md:hidden flex items-center gap-1 ml-auto">
+          <button
+            onClick={openCommandPalette}
+            className="text-theme flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white/5 transition-colors"
+            aria-label="Open search"
+          >
+            <Search size={16} className="text-white/70" />
+          </button>
+
+          <button
+            onClick={() => setOpen(!open)}
+            className="text-theme flex items-center justify-center w-11 h-11 -mr-2 rounded-lg"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
           <motion.div animate={open ? 'open' : 'closed'} className="flex flex-col gap-1.5 w-5">
             <motion.span
               variants={{ open: { rotate: 45, y: 6 }, closed: { rotate: 0, y: 0 } }}
@@ -142,6 +163,7 @@ export default function Navbar() {
           </motion.div>
         </button>
       </div>
+    </div>
 
       {/* Mobile Drawer */}
       <AnimatePresence>

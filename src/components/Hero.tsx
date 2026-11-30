@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { Download } from 'lucide-react';
+import { openCommandPalette } from '@/components/CommandPalette';
 
 const Hero3D = dynamic(() => import('./Hero3D'), { ssr: false, loading: () => null });
 
@@ -308,6 +309,16 @@ export default function Hero() {
           >
             <Download size={14} strokeWidth={2.5} className="group-hover:-translate-y-0.5 transition-transform duration-300" />
           </MagneticButton>
+          <button
+            onClick={openCommandPalette}
+            type="button"
+            title="Quick Command Palette (Cmd+K)"
+            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 border border-white/10 rounded-full text-white/50 hover:text-white hover:border-[var(--cyan)]/40 hover:bg-[var(--cyan)]/10 text-[9px] font-mono transition-all duration-300 ml-1"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--cyan)] animate-pulse" />
+            <span>Search</span>
+            <kbd className="px-1 py-0.5 rounded bg-white/10 text-[8px] text-white/70">⌘K</kbd>
+          </button>
         </div>
       </motion.div>
 

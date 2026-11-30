@@ -6,6 +6,7 @@ import { certifications as DEFAULT_CERTIFICATIONS } from '@/lib/constants';
 import { ExternalLink, Award } from 'lucide-react';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import CharSplitHeading from './CharSplitHeading';
+import ScrambleBadge from './ScrambleBadge';
 
 const CERT_COLORS = [
   '34, 211, 238',   // cyan
@@ -156,9 +157,10 @@ export default function Certifications() {
         <div className="flex flex-col items-center text-center mb-16 md:mb-20 mx-auto max-w-2xl">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
-              / CREDENTIALS
-            </span>
+            <ScrambleBadge
+              text="/ CREDENTIALS"
+              className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono"
+            />
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
           <CharSplitHeading text="Certifications" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />

@@ -5,6 +5,7 @@ import { motion, useInView, useScroll, useTransform, useMotionTemplate, useMotio
 import { experiences as DEFAULT_EXPERIENCES } from '@/lib/constants';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import CharSplitHeading from './CharSplitHeading';
+import ScrambleBadge from './ScrambleBadge';
 import { ExternalLink } from 'lucide-react';
 
 function ExperienceItem({ exp, index, total }: { exp: any; index: number; total: number }) {
@@ -218,9 +219,10 @@ export default function Experience() {
         <div className="flex flex-col items-center text-center mb-16 md:mb-24">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
-              / CAREER TRAJECTORY
-            </span>
+            <ScrambleBadge
+              text="/ CAREER TRAJECTORY"
+              className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono"
+            />
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
           <CharSplitHeading text="Work Experience" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
