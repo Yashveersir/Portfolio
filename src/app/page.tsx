@@ -7,6 +7,7 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import ByTheNumbers from '@/components/ByTheNumbers';
+import TechMarquee from '@/components/TechMarquee';
 import ScrollReveal from '@/components/ScrollReveal';
 
 const AboutBackground3D = dynamic(() => import('@/components/AboutBackground3D'), { ssr: false });
@@ -61,6 +62,8 @@ export default function Home() {
         <ScrollReveal direction="up">
           <ByTheNumbers />
         </ScrollReveal>
+
+        <TechMarquee />
 
         <ScrollReveal direction="right">
           <Projects />

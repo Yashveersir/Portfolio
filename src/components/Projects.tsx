@@ -10,6 +10,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import CharSplitHeading from './CharSplitHeading';
 import ScrambleBadge from './ScrambleBadge';
+import { BorderBeam } from './magicui/border-beam';
 
 type Project = {
   title: string;
@@ -164,6 +165,13 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
 
             {/* Inner Card Background */}
             <div className="relative h-full w-full rounded-3xl bg-[#04060C]/40 backdrop-blur-3xl overflow-hidden p-8 md:p-12">
+              <BorderBeam
+                size={300}
+                duration={12}
+                colorFrom={project.color || "#22d3ee"}
+                colorTo="#818cf8"
+                borderWidth={1.5}
+              />
               
               {/* Subtle Blueprint Grid Texture */}
               <div className="absolute inset-0 blueprint-grid opacity-[0.03]" />

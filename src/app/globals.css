@@ -182,3 +182,32 @@ h1, h2, h3, h4, h5, h6 { text-shadow: 0 1px 2px rgba(0,0,0,0.12); }
   }
   .noise-overlay { animation: none; }
 }
+
+/* ── Magic UI Marquee ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+}
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+}
+.animate-marquee {
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration, 40s) linear infinite;
+}
+
+/* ── Aceternity Meteors ── */
+@keyframes meteor {
+  0% { transform: rotate(215deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    transform: rotate(215deg) translateX(-600px);
+    opacity: 0;
+  }
+}
+.animate-meteor-effect {
+  animation: meteor 5s linear infinite;
+}

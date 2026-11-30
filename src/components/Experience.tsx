@@ -7,6 +7,7 @@ import { usePortfolioData } from '@/hooks/usePortfolioData';
 import CharSplitHeading from './CharSplitHeading';
 import ScrambleBadge from './ScrambleBadge';
 import { ExternalLink } from 'lucide-react';
+import { BorderBeam } from './magicui/border-beam';
 
 function ExperienceItem({ exp, index, total }: { exp: any; index: number; total: number }) {
   const isEven = index % 2 === 0;
@@ -151,6 +152,9 @@ function ExperienceItem({ exp, index, total }: { exp: any; index: number; total:
 
           {/* Inner Card Background */}
           <div className="relative h-full w-full rounded-3xl bg-[#04060C]/40 backdrop-blur-3xl overflow-hidden p-8 md:p-10">
+            {isOngoing && (
+              <BorderBeam size={320} duration={10} colorFrom="#22d3ee" colorTo="#818cf8" />
+            )}
             
             {/* Subtle Blueprint Grid Texture */}
             <div className="absolute inset-0 blueprint-grid opacity-[0.03]" />

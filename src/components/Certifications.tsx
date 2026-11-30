@@ -7,6 +7,7 @@ import { ExternalLink, Award } from 'lucide-react';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import CharSplitHeading from './CharSplitHeading';
 import ScrambleBadge from './ScrambleBadge';
+import { Meteors } from './aceternity/meteors';
 
 const CERT_COLORS = [
   '34, 211, 238',   // cyan
@@ -148,8 +149,11 @@ export default function Certifications() {
   return (
     <section id="certifications" className="relative py-32 md:py-48 bg-transparent">
       
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-full h-[800px] bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.05),transparent_50%)] pointer-events-none" />
+      {/* Background decoration & Aceternity Meteors */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <Meteors number={16} />
+        <div className="absolute top-0 right-0 w-full h-[800px] bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.05),transparent_50%)]" />
+      </div>
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         
