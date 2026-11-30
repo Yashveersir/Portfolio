@@ -10,6 +10,7 @@ import { motion, useSpring, useMotionValue, AnimatePresence } from 'framer-motio
 export default function CustomCursor() {
   const [mounted, setMounted] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [cursorText, setCursorText] = useState('');
   const [isMobile, setIsMobile] = useState(false);
 
@@ -29,6 +30,7 @@ export default function CustomCursor() {
     window.addEventListener('resize', checkMobile);
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isVisible) setIsVisible(true);
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
 
@@ -48,14 +50,21 @@ export default function CustomCursor() {
       }
     };
 
+    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseEnter = () => setIsVisible(true);
+
     if (!isMobile) {
       window.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseleave', handleMouseLeave);
+      document.addEventListener('mouseenter', handleMouseEnter);
     }
     return () => {
       window.removeEventListener('resize', checkMobile);
       window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [mouseX, mouseY, isMobile]);
+  }, [mouseX, mouseY, isMobile, isVisible]);
 
   if (!mounted || isMobile) return null;
 
@@ -74,10 +83,10 @@ export default function CustomCursor() {
           boxShadow: '0 0 10px rgba(34, 211, 238, 0.8), 0 0 20px rgba(34, 211, 238, 0.4)',
         }}
         animate={{
-          scale: isHovering ? 0 : 1, // Core disappears when hovering over a button
-          opacity: isHovering ? 0 : 1,
+          scale: isVisible ? (isHovering ? 0 : 1) : 0,
+          opacity: isVisible ? (isHovering ? 0 : 1) : 0,
         }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: 0.15 }}
       />
 
       {/* Frosted Glass Lens — spring physics trailing ring */}
@@ -92,7 +101,7 @@ export default function CustomCursor() {
         animate={{
           width: isHovering ? 64 : 32,
           height: isHovering ? 64 : 32,
-          // Use highly performant simple opacity/border changes
+          opacity: isVisible ? 1 : 0,
           backgroundColor: isHovering ? 'rgba(34, 211, 238, 0.1)' : 'rgba(255, 255, 255, 0.05)',
           border: isHovering ? '1px solid rgba(34, 211, 238, 0.3)' : '1px solid rgba(255, 255, 255, 0.15)',
           boxShadow: isHovering ? '0 0 20px rgba(34, 211, 238, 0.2)' : 'none',

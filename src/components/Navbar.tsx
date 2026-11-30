@@ -119,10 +119,10 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile toggle — 44x44px accessible touch target */}
         <button
           onClick={() => setOpen(!open)}
-          className="text-theme md:hidden flex items-center justify-center w-8 h-8 ml-auto"
+          className="text-theme md:hidden flex items-center justify-center w-11 h-11 -mr-2 ml-auto rounded-lg"
           aria-label="Toggle menu"
           aria-expanded={open}
         >

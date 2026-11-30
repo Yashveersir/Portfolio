@@ -2,15 +2,16 @@
 
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, PointMaterial } from '@react-three/drei';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 
 function ParticleField() {
   const ref = useRef<THREE.Points>(null);
   
-  // Create sphere distribution of points
+  // Create sphere distribution of points — budget-conscious for mobile GPU
   const [positions] = useState(() => {
-    const count = 4000;
+    const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches);
+    const count = isMobile ? 1400 : 3200;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const radius = 2 + Math.random() * 8;
@@ -30,8 +31,8 @@ function ParticleField() {
 
   useFrame((state, delta) => {
     if (ref.current) {
-      ref.current.rotation.x -= delta * 0.05;
-      ref.current.rotation.y -= delta * 0.08;
+      ref.current.rotation.x -= delta * 0.04;
+      ref.current.rotation.y -= delta * 0.06;
     }
   });
 
@@ -44,7 +45,7 @@ function ParticleField() {
           size={0.03}
           sizeAttenuation={true}
           depthWrite={false}
-          opacity={0.3}
+          opacity={0.28}
           blending={THREE.AdditiveBlending}
         />
       </Points>
@@ -53,9 +54,25 @@ function ParticleField() {
 }
 
 export default function AboutBackground3D() {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  if (reduced) return null;
+
   return (
     <div className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen opacity-50">
-      <Canvas camera={{ position: [0, 0, 5], fov: 60 }}>
+      <Canvas 
+        camera={{ position: [0, 0, 5], fov: 60 }}
+        gl={{ powerPreference: 'low-power', antialias: false }}
+        dpr={[1, 1.5]}
+      >
         <ParticleField />
       </Canvas>
     </div>

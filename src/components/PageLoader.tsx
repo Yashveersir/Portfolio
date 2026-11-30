@@ -17,9 +17,18 @@ export default function PageLoader() {
   const [messageIndex, setMessageIndex] = useState(0);
 
   useEffect(() => {
+    // Skip loader on repeat visits in current session or if user prefers reduced motion
+    const hasVisited = typeof window !== 'undefined' && sessionStorage.getItem('ys_visited');
+    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (hasVisited || prefersReducedMotion) {
+      setIsComplete(true);
+      return;
+    }
+
     document.body.style.overflow = 'hidden';
 
-    const duration = 1600; // slightly longer for dramatic effect
+    const duration = 850; // snappy, cinematic first-run duration
     const interval = 16;
     const increment = 100 / (duration / interval);
 
@@ -36,9 +45,10 @@ export default function PageLoader() {
         if (next >= 100) {
           clearInterval(timer);
           setTimeout(() => {
+            try { sessionStorage.setItem('ys_visited', 'true'); } catch {}
             setIsComplete(true);
             document.body.style.overflow = 'unset';
-          }, 300); // Brief pause at 100% before opening doors
+          }, 150);
           return 100;
         }
         return next;

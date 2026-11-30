@@ -254,9 +254,9 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {/* ─── Scroll indicator ─── */}
+      {/* ─── Scroll indicator (desktop only to prevent mobile CTA collision) ─── */}
       <motion.div
-        className="absolute bottom-[100px] sm:bottom-[120px] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none"
+        className="hidden sm:flex absolute bottom-[100px] sm:bottom-[120px] left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.2, duration: 1.2 }}

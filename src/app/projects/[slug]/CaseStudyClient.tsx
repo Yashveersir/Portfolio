@@ -192,7 +192,7 @@ export default function CaseStudyClient({ project }: { project: any }) {
                 />
                 
                 <div className="relative h-full bg-[#030509]/90 backdrop-blur-3xl rounded-3xl p-10 md:p-12 overflow-hidden shadow-2xl">
-                  <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay" />
+                  <div className="absolute inset-0 blueprint-grid opacity-[0.03]" />
                   <motion.div
                     className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover/card:opacity-100"
                     style={{ background: useMotionTemplate`radial-gradient(800px circle at ${cardMouseX}px ${cardMouseY}px, rgba(239,68,68,0.1), transparent 70%)` }}
@@ -226,7 +226,7 @@ export default function CaseStudyClient({ project }: { project: any }) {
                 />
                 
                 <div className="relative h-full bg-[#030509]/90 backdrop-blur-3xl rounded-3xl p-10 md:p-12 overflow-hidden shadow-2xl">
-                  <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay" />
+                  <div className="absolute inset-0 blueprint-grid opacity-[0.03]" />
                   <motion.div
                     className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover/card:opacity-100"
                     style={{ background: useMotionTemplate`radial-gradient(800px circle at ${cardMouseX}px ${cardMouseY}px, rgba(16,185,129,0.1), transparent 70%)` }}
