@@ -12,13 +12,13 @@ const DEFAULT_METRICS = [
     colorRGB: '34, 211, 238', // cyan
   },
   {
-    value: '3',
+    value: '4',
     label: 'Internships',
     sub: 'Team Lead & production engineering experience.',
     colorRGB: '251, 191, 36', // amber
   },
   {
-    value: '13+',
+    value: '14+',
     label: 'Certifications',
     sub: 'Verified credentials across AI, cloud, and dev.',
     colorRGB: '167, 139, 250', // purple

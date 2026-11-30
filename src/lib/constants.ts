@@ -325,6 +325,13 @@ export const certifications = [
     color: '#06b6d4',
     pdf: '/Certificates/certificate-9ktqp6zwn5xo-1775908457.pdf',
   },
+  {
+    title: 'Full Stack Developer Internship',
+    issuer: 'Uptoskills',
+    icon: '🏆',
+    color: '#10b981',
+    pdf: '/Certificates/Uptoskills_Internship_Certificate.pdf',
+  },
 ];
 
 /* ========== EXPERIENCE / RESPONSIBILITY ========== */
@@ -344,6 +351,21 @@ export const experiences = [
     icon: '⚡',
     date: 'Sep 2026 – Present',
     color: '#22d3ee',
+  },
+  {
+    title: 'Full Stack Developer Intern',
+    organization: 'Uptoskills',
+    description:
+      'Engineered full-stack features and scalable web solutions, building responsive frontend interfaces, REST API endpoints, and database interactions.',
+    achievements: [
+      'Developed responsive full-stack modules with modern frontend frameworks and Node.js backend services.',
+      'Designed and integrated RESTful APIs with structured data validation and optimized query flows.',
+      'Demonstrated exemplary technical proficiency, analytical problem solving, and professional teamwork.',
+    ],
+    icon: '💻',
+    date: 'May 2026 – Aug 2026',
+    color: '#10b981',
+    certificate: '/Certificates/Uptoskills_Internship_Certificate.pdf',
   },
   {
     title: 'Software Developer Intern',

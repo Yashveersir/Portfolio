@@ -9,7 +9,7 @@ const DEFAULT_STATS = [
   { value: '8.6', label: 'CGPA', sub: 'Computer Science' },
   { value: 'Team Lead', label: 'Leadership', sub: 'Obrive Industries' },
   { value: '4+', label: 'Live Projects', sub: 'Production Deployed' },
-  { value: '13+', label: 'Certifications', sub: 'Anthropic & IBM Certified' },
+  { value: '14+', label: 'Certifications', sub: 'Anthropic & IBM Certified' },
 ];
 
 function StatCard({ s, i, mounted, isStatsInView }: { s: any, i: number, mounted: boolean, isStatsInView: boolean }) {

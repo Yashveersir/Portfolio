@@ -164,7 +164,7 @@ export default function Certifications() {
           <CharSplitHeading text="Certifications" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
           
           <p className="mt-3 text-sm md:text-base text-[var(--text-dim)] font-light leading-relaxed max-w-lg font-dm-sans">
-            13+ verified credentials across AI, cloud architecture, and full-stack engineering, presented in a secure digital archive.
+            14+ verified credentials across AI, cloud architecture, and full-stack engineering, presented in a secure digital archive.
           </p>
         </div>
 
