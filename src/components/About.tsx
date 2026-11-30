@@ -133,17 +133,16 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-10%' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center justify-center text-center mb-24 md:mb-32"
+          className="flex flex-col items-center justify-center text-center mb-16 md:mb-20"
         >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="h-px w-12 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
-            <span className="text-[9px] uppercase tracking-[0.4em] text-[var(--cyan)]" style={{ fontFamily: 'var(--font-mono)' }}>
-              01 / Identity
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
+              / IDENTITY
             </span>
-            <div className="h-px w-12 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
           </div>
-          <CharSplitHeading text="Architecting" fontSize="clamp(2rem, 10vw, 6rem)" />
-          <CharSplitHeading text="Digital Reality." fontSize="clamp(2rem, 10vw, 6rem)" />
+          <CharSplitHeading text="Architecting Digital Reality." fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
         </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start relative">

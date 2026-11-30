@@ -152,15 +152,18 @@ export default function Certifications() {
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         
-        {/* Header (Stacked like Projects section) */}
-        <div className="flex flex-col items-start gap-6 mb-16 md:mb-24">
-          <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono flex items-center gap-4">
-            <span className="w-8 h-[1px] bg-[var(--cyan)]"></span>
-            CREDENTIALS
-          </span>
-          <CharSplitHeading text="Certifications" fontSize="clamp(3rem, 7vw, 6rem)" />
+        {/* Header */}
+        <div className="flex flex-col items-center text-center mb-16 md:mb-20 mx-auto max-w-2xl">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
+              / CREDENTIALS
+            </span>
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
+          </div>
+          <CharSplitHeading text="Certifications" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
           
-          <p className="text-base md:text-lg text-white/60 font-light leading-relaxed max-w-2xl mt-4" style={{ fontFamily: 'var(--font-dm-sans)' }}>
+          <p className="mt-3 text-sm md:text-base text-[var(--text-dim)] font-light leading-relaxed max-w-lg font-dm-sans">
             13+ verified credentials across AI, cloud architecture, and full-stack engineering, presented in a secure digital archive.
           </p>
         </div>

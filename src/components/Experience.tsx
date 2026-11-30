@@ -215,13 +215,17 @@ export default function Experience() {
     <section id="experience" className="relative py-28 md:py-40 bg-transparent min-h-screen">
       
       <div className="mx-auto max-w-6xl px-6 relative z-10">
-        <div className="flex flex-col items-center text-center mb-24 md:mb-32">
-          <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] mb-4 font-mono">
-            / CAREER
-          </span>
-          <CharSplitHeading text="Experience" fontSize="clamp(2.5rem, 8vw, 6rem)" />
-          <p className="mt-6 text-base text-[var(--text-dim)] max-w-lg font-dm-sans">
-            Professional trajectory and organizational impact.
+        <div className="flex flex-col items-center text-center mb-16 md:mb-24">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
+              / CAREER TRAJECTORY
+            </span>
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
+          </div>
+          <CharSplitHeading text="Work Experience" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
+          <p className="mt-3 text-sm md:text-base text-[var(--text-dim)] max-w-lg font-dm-sans">
+            Professional trajectory and organizational impact across engineering leadership.
           </p>
         </div>
 

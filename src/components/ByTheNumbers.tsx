@@ -178,13 +178,15 @@ export default function ByTheNumbers() {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
-        <div className="mb-24 flex flex-col items-center text-center">
-          <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] mb-4 font-mono flex items-center gap-4">
-            <span className="w-8 h-[1px] bg-[var(--cyan)]"></span>
-            QUANTIFIED
-            <span className="w-8 h-[1px] bg-[var(--cyan)]"></span>
-          </span>
-          <h2 className="text-4xl md:text-6xl font-black text-white" style={{ fontFamily: 'var(--font-syne)', letterSpacing: '-0.04em' }}>
+        <div className="mb-16 md:mb-20 flex flex-col items-center text-center">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
+              / QUANTIFIED
+            </span>
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
+          </div>
+          <h2 className="text-3xl md:text-5xl font-black text-white" style={{ fontFamily: 'var(--font-syne)', letterSpacing: '-0.03em' }}>
             By the Numbers
           </h2>
         </div>

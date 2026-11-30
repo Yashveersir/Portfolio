@@ -199,33 +199,41 @@ export default function Contact() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,var(--cyan)_0%,transparent_50%)] opacity-[0.03] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-6 relative z-10 w-full">
-        <div className="flex flex-col lg:flex-row gap-20 lg:gap-32 items-center">
-          
-          {/* Left: Dramatic Typography */}
-          <div className="w-full lg:w-[55%] flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono mb-8 flex items-center gap-4">
-              <span className="w-8 h-[1px] bg-[var(--cyan)]"></span>
-              CONTACT
+        {/* Section Header */}
+        <div className="flex flex-col items-center text-center mb-16 md:mb-20">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
+              / INITIATE CONTACT
             </span>
-            
-            <div className="min-h-[160px] md:min-h-[200px] mb-8">
-              <CharSplitHeading text="Let's build" fontSize="clamp(2.5rem, 8vw, 6rem)" />
-              <div className="mt-2">
-                <CharSplitHeading text="something great." fontSize="clamp(2.5rem, 8vw, 6rem)" />
-              </div>
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
+          </div>
+          <CharSplitHeading text="Let's build something great." fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
+          <p className="mt-3 text-sm md:text-base text-[var(--text-dim)] max-w-lg font-dm-sans">
+            Currently open for new engineering roles, high-impact projects, or technical conversations. Reach out and let&apos;s start the dialogue.
+          </p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start justify-between">
+          
+          {/* Left: Direct Channels */}
+          <div className="w-full lg:w-[45%] flex flex-col">
+            <div className="mb-6">
+              <h3 className="text-xl md:text-2xl font-bold text-white font-syne mb-2">
+                Direct Channels
+              </h3>
+              <p className="text-[var(--text-dim)] text-sm leading-relaxed font-dm-sans">
+                {name.trim() ? (
+                  <span>
+                    Excited to connect, <span className="text-[var(--cyan)] font-semibold">{name.trim()}</span>! Fill out the form or reach out directly below.
+                  </span>
+                ) : (
+                  "Prefer direct communication? Reach me anytime via email or connect across my networks."
+                )}
+              </p>
             </div>
 
-            <p className="text-[var(--text-dim)] text-base md:text-lg leading-relaxed max-w-md mb-12 font-dm-sans min-h-[56px]">
-              {name.trim() ? (
-                <span>
-                  Excited to connect, <span className="text-[var(--cyan)] font-semibold">{name.trim()}</span>! Share what you are building below or ping me directly.
-                </span>
-              ) : (
-                "Currently open for new opportunities. Whether you have an engineering role, a project, or just want to connect — I'll get back to you."
-              )}
-            </p>
-
-            <div className="flex flex-col gap-4 w-full max-w-md">
+            <div className="flex flex-col gap-4 w-full">
               <SocialCard 
                 href={`mailto:${socialLinks.email}`} 
                 label="Direct Email" 
@@ -249,11 +257,23 @@ export default function Contact() {
                   colorRGB="96, 165, 250" 
                 />
               </div>
+
+              {/* Status / Availability Card */}
+              <div className="mt-2 p-4 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center gap-3">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <div className="flex flex-col">
+                  <span className="text-xs font-mono uppercase tracking-wider text-white/80">Available For Opportunities</span>
+                  <span className="text-[11px] text-white/40 font-mono">Response time &lt; 24 hours</span>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right: Premium Form */}
-          <div className="w-full lg:w-[45%]">
+          <div className="w-full lg:w-[50%]">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}

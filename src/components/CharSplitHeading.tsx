@@ -10,8 +10,8 @@ import { motion, useInView } from 'framer-motion';
 export default function CharSplitHeading({ 
   text, 
   className = "",
-  fontSize = 'clamp(2.4rem, 5vw, 4rem)',
-  lineHeight = 1
+  fontSize = 'clamp(2rem, 4vw, 3.25rem)',
+  lineHeight = 1.15
 }: { 
   text: string;
   className?: string;
@@ -44,7 +44,7 @@ export default function CharSplitHeading({
       {text.split(' ').map((word, wIdx, words) => {
         const prevChars = words.slice(0, wIdx).join('').length + wIdx;
         return (
-          <span key={wIdx} className="inline-block mr-[0.3em] whitespace-nowrap">
+          <span key={wIdx} className="inline-block mr-[0.3em] last:mr-0 whitespace-nowrap">
             {word.split('').map((char, cIdx) => {
               const i = prevChars + cIdx;
               return (

@@ -149,12 +149,16 @@ export default function Skills() {
       
       <div className="relative z-10 mx-auto max-w-7xl px-6 h-full flex flex-col">
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-16 lg:mb-0 relative z-20">
-          <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] mb-4" style={{ fontFamily: 'var(--font-mono)' }}>
-            / STACK
-          </span>
-          <CharSplitHeading text="Technology" fontSize="clamp(3rem, 7vw, 6rem)" />
-          <p className="mt-4 text-base md:text-lg text-[var(--text-dim)] max-w-lg" style={{ fontFamily: 'var(--font-dm-sans)' }}>
+        <div className="flex flex-col items-center text-center mb-14 md:mb-16 relative z-20">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--cyan)]" />
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono">
+              / TECH STACK
+            </span>
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--cyan)]" />
+          </div>
+          <CharSplitHeading text="Technology & Systems" fontSize="clamp(2rem, 4vw, 3.25rem)" className="justify-center" />
+          <p className="mt-3 text-sm md:text-base text-[var(--text-dim)] max-w-lg font-dm-sans">
             The languages, frameworks, and tools I use to build scalable, high-performance systems.
           </p>
         </div>
