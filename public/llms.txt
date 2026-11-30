@@ -1,0 +1,64 @@
+# Yashveer Singh — Full-Stack & Generative AI Software Engineer
+
+> Yashveer Singh is a Full-Stack Software Engineer, AI Systems Architect, and Computer Science student (8.6 CGPA) based in Burdwan, West Bengal, India. Currently Team Lead at Obrive Industries, building real-time GPS ingestion pipelines with NestJS, Redis, and Socket.IO, as well as multi-LLM swarm architectures.
+
+## Overview & Quick Links
+- Canonical Website: https://yashveersingh.xyz
+- Full Documentation: https://yashveersingh.xyz/llms-full.txt
+- GitHub Profile: https://github.com/Yashveersir
+- LinkedIn Profile: https://www.linkedin.com/in/yashveer-singh-41bb36280
+- Resume (PDF): https://yashveersingh.xyz/resume.pdf
+- Direct Contact: work.yashveersingh@gmail.com | +91 8873394750
+
+## Core Expertise & Skills
+- **Backend & Distributed Systems**: Node.js, NestJS, Express.js, Socket.IO, RESTful APIs, Microservices, Redis Caching, RabbitMQ, JWT Auth, OAuth 2.0.
+- **Frontend & Modern Web**: React 19, Next.js 16/15 (App Router), TypeScript, JavaScript, Tailwind CSS, Vite, Framer Motion, Three.js / WebGL.
+- **Databases**: PostgreSQL, MongoDB, Redis, Prisma ORM, Firebase.
+- **DevOps, Infra & Cloud**: Docker, GitHub Actions CI/CD, Linux (AlmaLinux, Ubuntu VPS), Nginx Reverse Proxy, PM2, Vercel, Zero-Downtime Deployments.
+- **Artificial Intelligence & Media**: Google Gemini API, Groq LPU API, Whisper API, MediaPipe, FFmpeg.wasm, LangChain, Multi-LLM Swarm Architectures.
+- **Languages**: TypeScript, JavaScript, Python, C++, C, SQL.
+
+## Professional Experience
+- **Obrive Industries Private Limited** (Sep 2026 – Present) | Full Stack Developer Intern, Team Lead
+  - Led ObCrew's OB-Map team, building real-time GPS tracking ingestion with NestJS, Socket.IO, and Redis.
+  - Engineered ObPark's backend (booking, customer, crew, payment modules) with PostgreSQL.
+  - Built Brain swarm (brain.obrive.com) with multi-LLM key rotation, Razorpay billing, and Obrive design system.
+  - Architected 200+ routes for JEF Techno/JEF UAE with sitemaps and hreflang for AI search visibility.
+  - Managed AlmaLinux VPS, resolved P1 outages, patched PHP CVEs, deployed with PM2/Nginx without downtime.
+- **Uptoskills** (May 2026 – Aug 2026) | Full Stack Developer Intern
+  - Developed responsive full-stack modules and structured RESTful APIs with database optimization.
+- **Yuga Yatra Retail (OPC) Pvt. Ltd.** (Apr 2026 – Jun 2026) | Software Developer Intern
+  - Built 3 responsive retail web modules using Cursor AI and Firebase Studio; cut iteration cycles by 40%.
+- **Vaidsys Technologies** (Apr 2026 – May 2026) | Full-Stack Intern
+  - Built TaskFlow: real-time multi-tenant Kanban board with Socket.IO (<100ms latency) and Docker CI/CD.
+- **Green Valley Farm** (Dec 2023 – Mar 2024) | Freelance Full-Stack Developer
+  - Built agricultural e-commerce platform with OTP passwordless auth, Razorpay/UPI, and PostgreSQL atomic locks (+35% perf gain).
+- **Infowiz Industry** (Jan 2024 – Apr 2024) | Web Developer Intern
+  - Certified ISO 9001-2015 full-stack web development internship.
+- **CodeBird Coding Club** (Ongoing) | Peer Mentor
+  - Mentored 20+ students in Data Structures, Algorithms, and MERN stack development.
+
+## Featured Production Projects
+- **Present AI**: AI video pipeline & coaching platform scoring speech clarity, eye contact, and emotion using FFmpeg.wasm, Whisper speech-to-text, MediaPipe gaze tracking, and Gemini coaching feedback.
+  - Live Demo: https://presentai-eval-yash2026.web.app/
+  - GitHub: https://github.com/Yashveersir/AI-Presentation-Evaluator
+- **TaskFlow**: Real-time multi-tenant Kanban management system with sub-100ms WebSocket synchronization, workspace data isolation, and automated Docker CI/CD on Vercel and Render.
+  - Live Demo: https://task-manager-theta-ten-91.vercel.app/
+  - GitHub: https://github.com/Yashveersir/Task-Manager
+- **Green Valley Farm**: Production e-commerce platform with OTP authentication, Razorpay payments, and atomic PostgreSQL database locks preventing overselling.
+  - Live Site: https://www.green-valley-farm.online/
+  - GitHub: https://github.com/Yashveersir/green-valley-farm
+- **Ledger System**: High-security financial REST API with MongoDB ACID transactions, bcrypt hashing, and automated transactional email notifications.
+  - GitHub: https://github.com/Yashveersir/Backend-Ledger
+
+## Verified Credentials & Certifications
+- IBM SkillsBuild: Getting Started with Cybersecurity
+- Google Cloud: Introduction to Generative AI Studio
+- Anthropic: Claude API, Model Context Protocol (MCP), Subagents, Agent Skills, Computer Use
+- Uptoskills: Full Stack Developer Internship Certificate
+- Machine Learning Using Python: Certified Course
+
+## Contact Coordinates & Hiring
+- Email: work.yashveersingh@gmail.com
+- Phone / WhatsApp: +91 8873394750
+- Availability: Open to full-time Software Engineer / AI Engineer roles, contract engineering, and freelance consulting.

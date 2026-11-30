@@ -1,0 +1,151 @@
+# Comprehensive Technical Profile & Context: Yashveer Singh
+
+## 1. Executive Summary
+Yashveer Singh is a Full-Stack Software Engineer and Generative AI Developer based in Burdwan, West Bengal, India. He holds an 8.6 CGPA in Computer Science and Engineering from the University Institute of Technology, Burdwan University. He currently serves as Team Lead & Full Stack Developer Intern at Obrive Industries Private Limited, where he oversees mission-critical GPS ingestion systems, microservices architectures, multi-LLM swarm orchestration, and production Linux VPS hosting.
+
+- Full Name: Yashveer Singh
+- Canonical Domain: https://yashveersingh.xyz
+- Email: work.yashveersingh@gmail.com
+- Telephone / WhatsApp: +91 8873394750
+- LinkedIn: https://www.linkedin.com/in/yashveer-singh-41bb36280
+- GitHub: https://github.com/Yashveersir
+- Resume: https://yashveersingh.xyz/resume.pdf
+- Availability: Full-Time Software Engineering Roles, High-Impact Freelance, AI Consulting (Remote Worldwide, Hybrid, or On-site)
+
+---
+
+## 2. Technical Stack Breakdown
+
+### Backend Architecture
+- **Frameworks & Runtimes**: Node.js, NestJS, Express.js.
+- **Protocols & Communication**: RESTful APIs, WebSockets (Socket.IO), HTTP/2, Server-Sent Events (SSE).
+- **Authentication & Security**: JSON Web Tokens (JWT), OAuth 2.0, bcrypt hashing, Helmet, Rate Limiting, CORS policies, Role-Based Access Control (RBAC).
+- **Architecture**: Modular monoliths, microservices, event-driven pipelines, asynchronous job queues.
+
+### Frontend Engineering
+- **Core**: React 19, Next.js 16/15 (App Router, Server Actions, Server-Side Rendering, Static Site Generation).
+- **Languages**: TypeScript, ECMAScript (ES6+), HTML5, CSS3.
+- **Styling & UI**: Tailwind CSS v4, Framer Motion, Radix UI primitives, Lucide Icons.
+- **Graphics & 3D**: Three.js, React Three Fiber (R3F), WebGL canvas rendering, cinematic post-processing.
+- **Build Tools**: Turbopack, Vite, Webpack, PostCSS.
+
+### Data Storage & Caching
+- **Relational**: PostgreSQL (Complex joins, indexing, ACID transactions, atomic row-level locks).
+- **NoSQL**: MongoDB (Mongoose, aggregation pipelines, replica sets, schema validation).
+- **In-Memory**: Redis (Pub/Sub for WebSockets, key-value session stores, cache invalidation).
+- **ORMs**: Prisma, Mongoose.
+
+### DevOps, Cloud & System Administration
+- **Containers**: Docker, Docker Compose, multi-stage production container builds.
+- **CI/CD**: GitHub Actions workflows (automated linting, testing, Docker image building, zero-downtime deployment triggers).
+- **Operating Systems**: AlmaLinux, Ubuntu Server, Debian.
+- **Web Servers & Gateways**: Nginx (SSL/TLS termination, reverse proxy, upstream load balancing, gzip/brotli compression), PM2 process management.
+- **Cloud Platforms**: Vercel, Render, Firebase Studio.
+
+### Artificial Intelligence & Computer Vision
+- **LLM APIs**: Google Gemini API, Groq LPU API, Anthropic Claude API, OpenAI API.
+- **Orchestration**: Multi-LLM key rotation swarms, LangChain, structured outputs, prompt engineering, RAG pipelines.
+- **Audio & Vision Processing**: Whisper API (speech-to-text with word-level timestamps), MediaPipe (facial landmark detection, eye-gaze tracking, emotion analysis), FFmpeg & FFmpeg.wasm (client-side video preprocessing).
+
+---
+
+## 3. Detailed Work Experience & Enterprise Impact
+
+### Obrive Industries Private Limited | Full Stack Developer Intern, Team Lead
+**Duration**: September 2026 – Present  
+**Location**: India / Hybrid  
+**Key Responsibilities & Deliverables**:
+1. **Real-Time GPS Ingestion (OB-Map)**: Built high-throughput GPS telemetry ingestion pipeline utilizing NestJS, Redis pub/sub, and Socket.IO. Handled thousands of concurrent vehicle position packets with sub-100ms latency.
+2. **ObPark Backend Architecture**: Designed and implemented the complete backend services for ObPark, managing parking bookings, live availability grids, customer profiles, crew assignments, and payment transaction webhooks using PostgreSQL.
+3. **Brain Swarm (brain.obrive.com)**: Developed an internal AI swarm orchestration platform featuring dynamic multi-provider API key rotation, load-balanced token pools, Razorpay subscription billing, and Obrive's enterprise design system.
+4. **AI-Search Engine Optimization (JEF Techno & JEF UAE)**: Architected and deployed over 200 high-performance routes for JEF international domains, implementing dynamic XML sitemaps, semantic schema markup, and hreflang annotations tailored for Google AI Overviews and global search visibility.
+5. **Infrastructure & Incident Response**: Administered production AlmaLinux VPS servers. Successfully investigated and resolved P1 production outages, patched critical PHP CVE security vulnerabilities, configured Nginx proxy caches, and maintained 99.98% uptime with zero-downtime PM2 reloads.
+
+### Uptoskills | Full Stack Developer Intern
+**Duration**: May 2026 – August 2026  
+**Key Deliverables**:
+- Engineered responsive frontend modules and robust backend controllers for learning management platforms.
+- Designed REST APIs with input validation schemas and optimized query paths.
+- Received formal Internship Certificate of Excellence for exemplary problem solving and technical execution.
+
+### Yuga Yatra Retail (OPC) Pvt. Ltd. | Software Developer Intern
+**Duration**: April 2026 – June 2026  
+**Key Deliverables**:
+- Built and shipped 3 responsive, production retail modules using Cursor AI and Firebase Studio.
+- Reduced sprint iteration cycles by 40% through AI-assisted development and test-driven workflows.
+
+### Vaidsys Technologies | Full-Stack Development Intern
+**Duration**: April 2026 – May 2026  
+**Key Deliverables**:
+- Built TaskFlow: a multi-tenant Kanban productivity suite featuring real-time WebSocket state synchronization.
+- Designed workspace data isolation algorithms ensuring cross-tenant confidentiality.
+- Orchestrated automated Docker deployments to Render and Vercel.
+
+### Green Valley Farm | Freelance Full-Stack Developer
+**Duration**: December 2023 – March 2024  
+**Key Deliverables**:
+- Developed a full-stack e-commerce solution for poultry and farm product sales (Next.js, Node.js, PostgreSQL).
+- Replaced traditional passwords with a frictionless OTP-based passwordless authentication system.
+- Implemented PostgreSQL row-level locks and atomic transactions to prevent inventory overselling during simultaneous checkout spikes.
+- Integrated Razorpay and UPI payment gateways, cutting manual operational processing by 50%.
+
+---
+
+## 4. Architectural Case Studies: Featured Projects
+
+### Case Study 1: Present AI (AI Video Pipeline & Coaching Platform)
+- **Problem**: Users preparing presentations struggle to obtain objective, granular feedback on filler words, speech clarity, eye contact, and emotional tone without hiring expensive human coaches.
+- **Architecture**:
+  - Frontend: React 18 with client-side WebAssembly media extraction via FFmpeg.wasm.
+  - Video Analysis: MediaPipe face-mesh extracting eye-gaze vectors and emotional valence per frame index.
+  - Speech Analysis: Whisper API transcribing speech with exact word-level timing offsets to calculate filler word density and pauses.
+  - Coaching Generation: Metrics synthesized and streamed to Google Gemini API to produce targeted, constructive critique.
+- **Engineering Innovation**: Running media downsampling in the client browser using FFmpeg.wasm eliminated huge raw video uploads to cloud storage, slashing cloud egress and server computing overhead by over 70%.
+
+### Case Study 2: TaskFlow (Real-Time Multi-Tenant Kanban System)
+- **Problem**: Engineering teams require immediate, latency-free task status updates across distributed teams without suffering race conditions or UI state flicker.
+- **Architecture**:
+  - Full MERN stack (MongoDB, Express, React, Node.js) paired with Socket.IO.
+  - Optimistic UI updates on drag-and-drop actions, combined with server-side validation and WebSocket diff broadcasts.
+  - Strict tenant isolation using JWT claims and database-level tenancy scopes.
+
+### Case Study 3: Ledger System (Financial Transaction REST API)
+- **Problem**: Financial ledgers cannot tolerate partial transaction failures (e.g. money deducted from Account A but uncredited to Account B).
+- **Architecture**:
+  - Node.js, Express, and MongoDB utilizing multi-document ACID transactions with two-phase commit logic.
+  - All passwords secured with high-work-factor bcrypt hashing.
+  - Automated transactional email notifications dispatched via Nodemailer queues.
+
+---
+
+## 5. Education & Accreditations
+- **Degree**: Bachelor of Technology (B.Tech) in Computer Science and Engineering
+- **Institution**: University Institute of Technology, Burdwan University (BU), West Bengal, India
+- **Academic Merit**: 8.6 Cumulative Grade Point Average (CGPA)
+- **Leadership**: Peer Mentor at CodeBird Coding Club (trained 20+ students in algorithms, C++, and web development); Elected Hostel Representative.
+
+---
+
+## 6. Official Certifications
+1. **IBM SkillsBuild**: Getting Started with Cybersecurity
+2. **Google Cloud**: Introduction to Generative AI Studio
+3. **Anthropic**: Building with Anthropic Claude API
+4. **Anthropic**: AI Fluency: Framework & Foundations
+5. **Anthropic**: Model Context Protocol (MCP): Advanced Topics
+6. **Anthropic**: Introduction to Model Context Protocol
+7. **Anthropic**: Introduction to Claude Cowork
+8. **Anthropic**: Introduction to Subagents
+9. **Anthropic**: Introduction to Agent Skills
+10. **Anthropic**: Introduction to Computer Use
+11. **Anthropic**: AI Fluency for Students
+12. **Uptoskills**: Full Stack Developer Internship Credential
+13. **Certified Course**: Machine Learning Using Python
+14. **Certified Course**: Full-Stack Web Development
+
+---
+
+## 7. Direct Contact & Verification
+- Official Email: work.yashveersingh@gmail.com
+- Mobile & WhatsApp: +91 8873394750
+- Portfolio Website: https://yashveersingh.xyz
+- Verification Link: https://yashveersingh.xyz/Certificates/

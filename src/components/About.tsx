@@ -178,8 +178,8 @@ export default function About() {
               {/* Subtle Blueprint Texture inside the card */}
               <div className="absolute inset-0 blueprint-grid opacity-[0.03]" />
               
-              <p className="text-lg md:text-xl leading-[1.8] text-[var(--text-dim)] relative z-10 font-light" style={{ fontFamily: 'var(--font-dm-sans)' }}>
-                I am a Computer Science student architecting secure REST APIs, real-time WebSocket systems, and <span className="text-white font-medium">AI-powered pipelines</span>. I believe technical precision must be matched with product-quality design to create truly memorable digital experiences.
+              <p className="text-base md:text-lg leading-[1.8] text-[var(--text-dim)] relative z-10 font-light" style={{ fontFamily: 'var(--font-dm-sans)' }}>
+                <span className="text-white font-medium">Yashveer Singh</span> is a Full-Stack Software Engineer and Computer Science student (8.6 CGPA) currently serving as <span className="text-white font-medium">Team Lead at Obrive Industries</span>. He specializes in high-throughput real-time telemetry systems with <span className="text-[var(--cyan)] font-mono text-sm">NestJS, Redis, and Socket.IO</span>, production React & Next.js applications, and <span className="text-purple-400 font-medium">Generative AI multi-LLM swarms</span> backed by zero-downtime Linux VPS deployments.
               </p>
               
               {/* Status Badge integrated into the card */}

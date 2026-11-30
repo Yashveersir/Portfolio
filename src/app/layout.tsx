@@ -34,9 +34,22 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Yashveer Singh | Full-Stack & AI Engineer Portfolio',
-  description: 'Explore the portfolio of Yashveer Singh, a Full-Stack Developer specializing in MERN stack, Generative AI, and secure backend systems. Based in Burdwan, West Bengal, India.',
-  keywords: ['Yashveer Singh', 'Yashveer Singh Portfolio', 'Full-Stack Developer', 'MERN Stack Developer India', 'AI Engineer', 'Generative AI Specialist', 'Burdwan Developer', 'Next.js Developer'],
+  title: 'Yashveer Singh | Full-Stack & Generative AI Software Engineer | Team Lead',
+  description: 'Official portfolio of Yashveer Singh — Full-Stack Developer & Generative AI Specialist. Team Lead at Obrive Industries building real-time GPS ingestion (NestJS, Redis, Socket.IO) and multi-LLM architectures. B.Tech CSE (8.6 CGPA). Open for hire.',
+  keywords: [
+    'Yashveer Singh',
+    'Yashveer Singh Portfolio',
+    'Full-Stack Developer India',
+    'Generative AI Specialist',
+    'Obrive Industries Team Lead',
+    'NestJS Developer',
+    'Next.js 16 Developer',
+    'MERN Stack Developer',
+    'Redis Socket.IO Engineer',
+    'Burdwan Software Engineer',
+    'AI Engineer India',
+    'TypeScript Developer'
+  ],
   authors: [{ name: 'Yashveer Singh' }],
   creator: 'Yashveer Singh',
   metadataBase: new URL('https://yashveersingh.xyz'),
@@ -54,8 +67,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://yashveersingh.xyz',
     siteName: 'Yashveer Singh Portfolio',
-    title: 'Yashveer Singh | Full-Stack & AI Engineer',
-    description: 'Full-Stack Developer specializing in MERN stack, Generative AI, and secure backend systems. Currently open to new opportunities.',
+    title: 'Yashveer Singh | Full-Stack & Generative AI Software Engineer',
+    description: 'Full-Stack Developer & Team Lead at Obrive Industries. Specialized in NestJS, Next.js, Socket.IO, Redis, and Generative AI pipelines. Open for opportunities.',
     images: [
       {
         url: '/og-image.png',
@@ -67,8 +80,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Yashveer Singh | Full-Stack & AI Engineer',
-    description: 'Full-Stack Developer specializing in MERN stack, Generative AI, and secure backend systems.',
+    title: 'Yashveer Singh | Full-Stack & Generative AI Engineer',
+    description: 'Full-Stack Developer & Team Lead at Obrive Industries. Specialized in NestJS, Next.js, and GenAI pipelines.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -101,35 +114,83 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Yashveer Singh",
-              "url": "https://yashveersingh.xyz",
-              "jobTitle": "Full-Stack & AI Engineer",
-              "image": {
-                "@type": "ImageObject",
-                "url": "https://yashveersingh.xyz/myImage.jpeg",
-                "name": "Yashveer Singh"
-              },
-              "description": "Full-Stack Developer specializing in MERN stack, Generative AI, and secure backend systems.",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Burdwan",
-                "addressRegion": "West Bengal",
-                "addressCountry": "India"
-              },
-              "sameAs": [
-                "https://github.com/Yashveersir",
-                "https://www.linkedin.com/in/yashveer-singh-41bb36280"
-              ],
-              "knowsAbout": [
-                "Full-Stack Development",
-                "MERN Stack",
-                "Generative AI",
-                "Backend Systems",
-                "React",
-                "Node.js",
-                "JavaScript",
-                "TypeScript"
+              "@graph": [
+                {
+                  "@type": "ProfilePage",
+                  "@id": "https://yashveersingh.xyz/#profilepage",
+                  "url": "https://yashveersingh.xyz",
+                  "name": "Yashveer Singh | Full-Stack & Generative AI Software Engineer",
+                  "mainEntity": {
+                    "@id": "https://yashveersingh.xyz/#person"
+                  }
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://yashveersingh.xyz/#person",
+                  "name": "Yashveer Singh",
+                  "alternateName": ["Yashveer", "Yashveersir", "Yashveer Singh Portfolio"],
+                  "url": "https://yashveersingh.xyz",
+                  "image": {
+                    "@type": "ImageObject",
+                    "url": "https://yashveersingh.xyz/myImage.jpeg",
+                    "caption": "Yashveer Singh"
+                  },
+                  "jobTitle": "Full-Stack Software Engineer & Team Lead",
+                  "description": "Full-Stack Software Engineer and Computer Science student (8.6 CGPA) specializing in NestJS, React, Socket.IO, Redis, and Generative AI systems.",
+                  "worksFor": {
+                    "@type": "Organization",
+                    "name": "Obrive Industries Private Limited",
+                    "url": "https://obrive.com"
+                  },
+                  "alumniOf": {
+                    "@type": "EducationalOrganization",
+                    "name": "University Institute of Technology, Burdwan University"
+                  },
+                  "hasOccupation": {
+                    "@type": "Occupation",
+                    "name": "Full-Stack Software Engineer",
+                    "occupationalCategory": "15-1254.00"
+                  },
+                  "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Burdwan",
+                    "addressRegion": "West Bengal",
+                    "addressCountry": "India"
+                  },
+                  "email": "mailto:work.yashveersingh@gmail.com",
+                  "telephone": "+918873394750",
+                  "sameAs": [
+                    "https://github.com/Yashveersir",
+                    "https://www.linkedin.com/in/yashveer-singh-41bb36280",
+                    "https://yashveersingh.xyz"
+                  ],
+                  "knowsAbout": [
+                    "Full-Stack Development",
+                    "Generative AI",
+                    "NestJS",
+                    "Next.js",
+                    "React",
+                    "Node.js",
+                    "Socket.IO",
+                    "Redis",
+                    "Docker",
+                    "PostgreSQL",
+                    "MongoDB",
+                    "TypeScript",
+                    "Linux Administration",
+                    "Microservices",
+                    "Multi-LLM Swarm Architecture"
+                  ]
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://yashveersingh.xyz/#website",
+                  "url": "https://yashveersingh.xyz",
+                  "name": "Yashveer Singh Portfolio",
+                  "publisher": {
+                    "@id": "https://yashveersingh.xyz/#person"
+                  }
+                }
               ]
             })
           }}
