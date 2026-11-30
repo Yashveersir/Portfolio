@@ -212,8 +212,7 @@ export default function AIChatbot() {
       q.includes('obrive') || 
       q.includes('uptoskills') || 
       q.includes('vaidsys') || 
-      q.includes('yuga yatra') || 
-      q.includes('infowiz')
+      q.includes('yuga yatra')
     ) {
       return {
         text: `Here is a breakdown of **Yashveer's Professional Experience**:\n\n` +
@@ -222,16 +221,16 @@ export default function AIChatbot() {
           `   • *Work*: Leading OB-Map GPS ingestion with **NestJS, Socket.IO, Redis**. Built ObPark backend with PostgreSQL. Architected Brain swarm (multi-LLM key rotation + Razorpay). Managed zero-downtime AlmaLinux VPS deployments.\n\n` +
           `2. **Uptoskills** (May 2026 – Aug 2026)\n` +
           `   • *Role*: Full Stack Developer Intern\n` +
-          `   • *Work*: Built scalable web modules, responsive frontends, and validated REST API pipelines.\n\n` +
+          `   • *Work*: Built scalable web modules, responsive frontends, and validated REST API pipelines with modern frameworks.\n\n` +
           `3. **Yuga Yatra Retail (OPC) Pvt. Ltd.** (Apr 2026 – Jun 2026)\n` +
           `   • *Role*: Software Developer Intern\n` +
           `   • *Work*: Shipped 3 client-facing modules using Cursor AI & Firebase Studio; reduced iteration cycles by 40%.\n\n` +
           `4. **Vaidsys Technologies** (Apr 2026 – May 2026)\n` +
-          `   • *Role*: Full-Stack Intern\n` +
-          `   • *Work*: Built **TaskFlow** — real-time Kanban management platform with WebSocket sync.\n\n` +
-          `5. **Infowiz Industry** (Jan 2024 – Apr 2024)\n` +
-          `   • *Role*: Web Developer Intern\n` +
-          `   • *Work*: Certified ISO 9001-2015 full-stack web development internship.`,
+          `   • *Role*: Full-Stack Development Intern\n` +
+          `   • *Work*: Built **TaskFlow** — real-time multi-tenant Kanban management platform with WebSocket synchronization.\n\n` +
+          `5. **CodeBird Coding Club** (Ongoing)\n` +
+          `   • *Role*: Peer Mentor\n` +
+          `   • *Work*: Mentored 20+ students in Data Structures, Algorithms, and MERN stack development.`,
         actions: [
           {
             label: '💼 Jump to Experience Section',

@@ -33,13 +33,7 @@ WORK EXPERIENCE & LEADERSHIP:
 4. Vaidsys Technologies (Apr 2026 – May 2026) | Full-Stack Intern
    • Built TaskFlow: real-time multi-tenant Kanban board with Socket.IO (<100ms latency), workspace isolation, Docker CI/CD.
 
-5. Green Valley Farm (Dec 2023 – Mar 2024) | Freelance Full-Stack Developer
-   • Built agricultural e-commerce platform with OTP passwordless auth, Razorpay/UPI, and PostgreSQL atomic locks (+35% perf gain).
-
-6. Infowiz Industry (Jan 2024 – Apr 2024) | Web Developer Intern
-   • Certified ISO 9001-2015 full-stack web development internship.
-
-7. Peer Mentor at CodeBird Coding Club (Ongoing)
+5. Peer Mentor at CodeBird Coding Club (Ongoing)
    • Mentored 20+ students in Data Structures, Algorithms, and MERN stack development.
 
 FEATURED PROJECTS:
