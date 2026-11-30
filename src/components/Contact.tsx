@@ -127,9 +127,9 @@ function SocialCard({ href, label, value, icon: Icon, colorRGB = "34, 211, 238" 
           <Icon size={18} className="text-white/60 transition-colors duration-300 group-hover/social:text-white" />
         </div>
         
-        <div className="relative z-10 flex flex-col" style={{ transform: 'translateZ(20px)' }}>
+        <div className="relative z-10 flex flex-col min-w-0" style={{ transform: 'translateZ(20px)' }}>
           <span className="text-[9px] uppercase tracking-widest text-white/40 font-mono mb-1">{label}</span>
-          <span className="text-sm font-bold text-white transition-colors duration-300 font-syne group-hover/social:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">{value}</span>
+          <span className="text-sm font-bold text-white transition-colors duration-300 font-syne group-hover/social:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] truncate">{value}</span>
         </div>
       </div>
     </motion.a>
@@ -190,8 +190,6 @@ export default function Contact() {
     }
   }, [submitStatus]);
 
-  const dynamicHeading = name.trim() ? `Let's Talk, ${name.trim()}.` : "Let's build\nsomething great.";
-
   return (
     <section id="contact" className="relative min-h-screen py-28 md:py-40 bg-transparent flex items-center overflow-hidden text-white">
       
@@ -205,33 +203,37 @@ export default function Contact() {
           
           {/* Left: Dramatic Typography */}
           <div className="w-full lg:w-[55%] flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono mb-8 block flex items-center gap-4">
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--cyan)] font-mono mb-8 flex items-center gap-4">
               <span className="w-8 h-[1px] bg-[var(--cyan)]"></span>
               CONTACT
             </span>
             
             <div className="min-h-[160px] md:min-h-[200px] mb-8">
-              <CharSplitHeading text={dynamicHeading.split('\n')[0]} fontSize="clamp(2.5rem, 8vw, 6rem)" />
-              {dynamicHeading.includes('\n') && (
-                <div className="mt-2">
-                  <CharSplitHeading text={dynamicHeading.split('\n')[1]} fontSize="clamp(2.5rem, 8vw, 6rem)" />
-                </div>
-              )}
+              <CharSplitHeading text="Let's build" fontSize="clamp(2.5rem, 8vw, 6rem)" />
+              <div className="mt-2">
+                <CharSplitHeading text="something great." fontSize="clamp(2.5rem, 8vw, 6rem)" />
+              </div>
             </div>
 
-            <p className="text-[var(--text-dim)] text-base md:text-lg leading-relaxed max-w-md mb-12 font-dm-sans">
-              Currently open for new opportunities. Whether you have a project, a question, or just want to say hi — I&apos;ll get back to you.
+            <p className="text-[var(--text-dim)] text-base md:text-lg leading-relaxed max-w-md mb-12 font-dm-sans min-h-[56px]">
+              {name.trim() ? (
+                <span>
+                  Excited to connect, <span className="text-[var(--cyan)] font-semibold">{name.trim()}</span>! Share what you are building below or ping me directly.
+                </span>
+              ) : (
+                "Currently open for new opportunities. Whether you have an engineering role, a project, or just want to connect — I'll get back to you."
+              )}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+            <div className="flex flex-col gap-4 w-full max-w-md">
               <SocialCard 
                 href={`mailto:${socialLinks.email}`} 
-                label="Direct Message" 
+                label="Direct Email" 
                 value={socialLinks.email} 
                 icon={Mail} 
                 colorRGB="34, 211, 238" 
               />
-              <div className="flex gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 <SocialCard 
                   href={socialLinks.github} 
                   label="Code" 

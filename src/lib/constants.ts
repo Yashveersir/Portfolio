@@ -19,7 +19,7 @@ export const typingLines = [
 
 /* ========== ABOUT ========== */
 export const aboutText =
-  'Computer Science Engineering student with 8.6 CGPA, specializing in MERN stack and Generative AI. Experienced in building secure REST APIs, scalable applications, and integrating AI into modern web architecture.';
+  'Full Stack Software Engineer and Computer Science student with 8.6 CGPA. Team Lead at Obrive Industries building high-throughput GPS ingestion with NestJS, Socket.IO, Redis, and multi-LLM AI swarm architectures. Experienced in zero-downtime Linux deployments and production web applications.';
 
 /* ========== SKILLS ========== */
 export const skillCategories = [
@@ -28,12 +28,13 @@ export const skillCategories = [
     color: '#22d3ee',
     skills: [
       { name: 'Node.js', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
+      { name: 'NestJS', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg' },
       { name: 'Express.js', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
       { name: 'REST APIs', icon: null, image: null },
       { name: 'Socket.IO', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg' },
+      { name: 'Microservices', icon: null, image: null },
       { name: 'JWT Auth', icon: null, image: 'https://picperf.io/https://jwt.io/img/pic_logo.svg' },
-      { name: 'OTP Auth', icon: null, image: null },
-      { name: 'bcrypt', icon: null, image: null },
+      { name: 'OAuth 2.0', icon: null, image: null },
     ],
   },
   {
@@ -41,7 +42,7 @@ export const skillCategories = [
     color: '#818cf8',
     skills: [
       { name: 'React.js', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-      { name: 'Next.js', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+      { name: 'Next.js 15', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
       { name: 'Tailwind CSS', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
       { name: 'HTML5', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
       { name: 'CSS3', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
@@ -56,8 +57,9 @@ export const skillCategories = [
       { name: 'TypeScript', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
       { name: 'JavaScript', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
       { name: 'Python', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-      { name: 'C', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg' },
       { name: 'C++', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg' },
+      { name: 'C', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg' },
+      { name: 'SQL', icon: null, image: null },
     ],
   },
   {
@@ -66,23 +68,26 @@ export const skillCategories = [
     skills: [
       { name: 'PostgreSQL', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
       { name: 'MongoDB', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
-      { name: 'SQL', icon: null, image: null },
+      { name: 'Redis', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' },
+      { name: 'Prisma', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg' },
       { name: 'Firebase', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
+      { name: 'SQL', icon: null, image: null },
     ],
   },
   {
-    title: 'DevOps & Tools',
+    title: 'DevOps & AI',
     color: '#ec4899',
     skills: [
       { name: 'Docker', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg' },
-      { name: 'CI/CD', icon: null, image: null },
       { name: 'GitHub Actions', icon: null, image: null },
-      { name: 'Git', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
+      { name: 'CI/CD', icon: null, image: null },
+      { name: 'Linux', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
+      { name: 'Nginx', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg' },
+      { name: 'PM2', icon: null, image: null },
       { name: 'Vercel', icon: null, image: null },
-      { name: 'Render', icon: null, image: null },
-      { name: 'Postman', icon: null, image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg' },
       { name: 'Gemini API', icon: null, image: null },
       { name: 'Whisper API', icon: null, image: null },
+      { name: 'MediaPipe', icon: null, image: null },
     ],
   },
 ];
@@ -91,16 +96,16 @@ export const skillCategories = [
 export const projects = [
   {
     title: 'Present AI',
-    subtitle: 'AI Presentation Evaluator',
+    subtitle: 'AI Video Pipeline & Coaching Platform',
     role: 'Role: AI Developer & Pipeline Architect',
     outcome: 'Outcome: built real-time video evaluation pipeline scoring speech, confidence, eye contact, and emotion',
     descriptionBullets: [
-      'End-to-end data pipeline combining FFmpeg, Whisper STT, and MediaPipe',
-      'Eye-contact, facial expression, and filler word detection analysis',
-      'Integrated Gemini API to generate personalized score-driven coaching feedback',
+      'Built an AI video pipeline with FFmpeg, Whisper speech-to-text, MediaPipe gaze analysis, and Gemini coaching feedback',
+      'Scored confidence, speech clarity, eye contact, and facial expression; generated personalized session reports',
+      'Client-side media preprocessing using FFmpeg.wasm to reduce bandwidth and server computing costs',
     ],
     description:
-      'An AI-powered video analysis platform scoring confidence, speech clarity, eye contact, and facial expressions with MediaPipe, Whisper STT, and Gemini API feedback.',
+      'Built an AI video pipeline with FFmpeg, Whisper speech-to-text, MediaPipe gaze analysis, and Gemini coaching feedback. Scored confidence, speech clarity, eye contact, and facial expression; generated personalized session reports.',
     tags: ['React 18', 'Firebase', 'Gemini API', 'Whisper API', 'MediaPipe', 'FFmpeg'],
     features: [
       'Filler word and speech clarity detection',
@@ -124,52 +129,18 @@ export const projects = [
     ]
   },
   {
-    title: 'Green Valley Poultry Farm',
-    subtitle: 'Full-Stack E-Commerce Platform',
-    role: 'Role: Full-Stack Developer',
-    outcome: 'Outcome: launched digital ordering flow with live inventory updates',
-    descriptionBullets: [
-      'OTP-based login flow for secure customer onboarding',
-      'Live inventory tracking to prevent overselling',
-      'Event-driven notifications for order and stock updates',
-    ],
-    description:
-      'A complete e-commerce system with OTP-based authentication, real-time inventory management, and event-driven notification engine. Built with Node.js, Express, MongoDB, and vanilla JavaScript.',
-    tags: ['Node.js', 'Express', 'MongoDB', 'JavaScript', 'REST API'],
-    features: [
-      'OTP-based authentication system',
-      'Real-time inventory management',
-      'Event-based notification engine',
-      'Admin dashboard with analytics',
-    ],
-    slug: 'green-valley-farm',
-    caseStudy: {
-      overview: 'Green Valley Poultry Farm is a full-stack e-commerce solution tailored for agricultural and poultry sales. It digitizes the ordering process, replacing manual tracking with a robust web platform that features live inventory updates and secure customer onboarding.',
-      architecture: 'The backend is powered by Node.js and Express, connected to a MongoDB database. It exposes a REST API consumed by a Vanilla JavaScript frontend. Authentication is handled entirely via an OTP-based flow (no passwords required), ensuring high security and low friction for rural customers. An event-driven architecture is used for the notification engine, triggering emails and SMS messages upon order placement or status changes.',
-      challenges: 'A major issue was "overselling" — multiple customers trying to purchase the last remaining batch of poultry simultaneously. Another challenge was ensuring the authentication flow was simple enough for users who might not be tech-savvy.',
-      solutions: 'To solve the overselling issue, we implemented database-level locking and atomic transactions in MongoDB, ensuring that inventory checks and deductions happen in a single, uninterrupted operation. For authentication, we opted for a passwordless OTP flow using a third-party SMS gateway, which proved to be highly effective for the target demographic.'
-    },
-    github: 'https://github.com/Yashveersir/green-valley-farm',
-    demo: 'https://www.green-valley-farm.online/',
-    featured: true,
-    color: '#22d3ee',
-    images: [
-      '/project-images/taskflow-dashboard.png',
-    ]
-  },
-  {
     title: 'TaskFlow',
-    subtitle: 'Real-Time Multi-Team Task Manager',
-    role: 'Role: Full-Stack Intern Engineer',
-    outcome: 'Outcome: improved team task visibility with real-time workflow updates',
+    subtitle: 'Real-Time Multi-Tenant Kanban Board',
+    role: 'Role: Full-Stack Engineer',
+    outcome: 'Outcome: sub-100ms real-time collaboration with zero-downtime CI/CD deployments',
     descriptionBullets: [
-      'Multi-tenant workspace setup with invite-based access',
-      'Real-time kanban sync using WebSocket events',
-      'Priority-aware dashboard for sprint planning visibility',
+      'Built a multi-tenant real-time Kanban board with Socket.IO latency under 100 ms',
+      'Automated Docker CI/CD deployments to Vercel and Render via GitHub Actions with zero downtime',
+      'Engineered optimistic UI drag-and-drop state reconciliation with WebSocket events',
     ],
     description:
-      'A production-ready task management system with multi-tenant workspace architecture, real-time Kanban board, and WebSocket-powered collaboration. Built during internship at Vaidsys Technologies.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Socket.io', 'Tailwind CSS'],
+      'Built a multi-tenant real-time Kanban board with Socket.IO latency under 100 ms. Automated Docker CI/CD deployments to Vercel and Render via GitHub Actions with zero downtime.',
+    tags: ['TypeScript', 'MERN', 'Socket.IO', 'Docker', 'JWT', 'GitHub Actions'],
     features: [
       'Multi-team workspace system with invite codes',
       'Real-time Kanban board with drag & drop',
@@ -187,6 +158,40 @@ export const projects = [
     demo: 'https://task-manager-theta-ten-91.vercel.app/',
     featured: true,
     color: '#a855f7',
+    images: [
+      '/project-images/taskflow-dashboard.png',
+    ]
+  },
+  {
+    title: 'Green Valley Farm',
+    subtitle: 'Full-Stack E-Commerce Platform',
+    role: 'Role: Full-Stack Developer',
+    outcome: 'Outcome: passwordless OTP authentication and 35%+ frontend performance gain',
+    descriptionBullets: [
+      'Built a production e-commerce platform with OTP passwordless authentication; improved frontend performance by 35%+',
+      'Integrated Razorpay and UPI payments; developed an admin dashboard that reduced manual operations by 50%',
+      'Implemented atomic database transactions to eliminate concurrent overselling',
+    ],
+    description:
+      'Built a production e-commerce platform with OTP passwordless authentication; improved frontend performance by 35%+. Integrated Razorpay and UPI payments; developed an admin dashboard that reduced manual operations by 50%.',
+    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Razorpay', 'JWT', 'OTP authentication'],
+    features: [
+      'OTP-based passwordless authentication system',
+      'Real-time inventory management with atomic locks',
+      'Razorpay and UPI checkout integration',
+      'Admin dashboard with operation analytics',
+    ],
+    slug: 'green-valley-farm',
+    caseStudy: {
+      overview: 'Green Valley Farm is a full-stack e-commerce solution tailored for agricultural and poultry sales. It digitizes the ordering process, replacing manual tracking with a robust web platform that features live inventory updates and secure customer onboarding.',
+      architecture: 'The platform is built with Next.js and Node.js connected to a PostgreSQL database. Authentication is handled via an OTP-based flow (no passwords required), ensuring high security and zero friction. Razorpay and UPI payments handle transaction lifecycles smoothly with automated order state transitions.',
+      challenges: 'A major issue was "overselling" — multiple customers trying to purchase the last remaining batch of poultry simultaneously. Another challenge was ensuring the authentication flow was simple enough for users who might not be tech-savvy.',
+      solutions: 'To solve the overselling issue, we implemented database-level locking and atomic transactions in PostgreSQL, ensuring that inventory checks and deductions happen in a single, uninterrupted operation. For authentication, we opted for a passwordless OTP flow, which proved to be highly effective for customer conversion.'
+    },
+    github: 'https://github.com/Yashveersir/green-valley-farm',
+    demo: 'https://www.green-valley-farm.online/',
+    featured: true,
+    color: '#22d3ee',
     images: [
       '/project-images/green-valley-home.png',
     ]
@@ -325,29 +330,30 @@ export const certifications = [
 /* ========== EXPERIENCE / RESPONSIBILITY ========== */
 export const experiences = [
   {
-    title: 'Full-Stack Development Intern',
-    organization: 'Vaidsys Technologies',
+    title: 'Full Stack Developer Intern, Team Lead',
+    organization: 'Obrive Industries Private Limited',
     description:
-      'Building TaskFlow — a real-time multi-team task management system with WebSocket-powered Kanban board, multi-tenant workspace architecture, and JWT authentication. Deployed on Vercel + Render.',
+      'Leading ObCrew’s real-time GPS tracking and ObPark backend modules, building brain.obrive.com multi-LLM swarm, and managing zero-downtime AlmaLinux VPS infrastructure.',
     achievements: [
-      'Designed modular workspace APIs for team-level data isolation',
-      'Built drag-and-drop status flow with real-time socket events',
-      'Shipped production deployment on Vercel + Render',
+      'Led ObCrew’s OB-Map team, building real-time GPS ingestion with NestJS, Socket.IO, and Redis.',
+      'Built ObPark’s backend within ObCrew, integrating booking, customer, crew, and payment modules with PostgreSQL.',
+      'Built Brain swarm (brain.obrive.com) with multi-LLM key rotation, Razorpay billing, and Obrive’s design system.',
+      'Shipped CRM, attendance, and security fixes across obrive.com/obrive.in; architected 200+ routes for JEF Techno/JEF UAE, adding sitemaps and hreflang for AI search.',
+      'Managed an AlmaLinux VPS, resolved P1 outages, patched PHP CVEs, and deployed with PM2/Nginx without downtime.',
     ],
-    icon: '💼',
-    date: 'Apr 2026 – May 2026',
-    color: '#6366f1',
-    certificate: '/Certificates/Vaidsys_Internship_Certificate.pdf',
+    icon: '⚡',
+    date: 'Sep 2026 – Present',
+    color: '#22d3ee',
   },
   {
     title: 'Software Developer Intern',
     organization: 'Yuga Yatra Retail (OPC) Pvt. Ltd.',
     description:
-      'Built and shipped client-facing web modules using Cursor AI and Firebase Studio, driving project success through active cross-functional collaboration.',
+      'Engineered client-facing retail web modules using Cursor AI and Firebase Studio, driving rapid sprint execution and performance improvements.',
     achievements: [
-      'Developed responsive retail-tech interfaces with modern UI/UX patterns',
-      'Reduced development iteration time by 40% via AI-assisted workflows',
-      'Collaborated with cross-functional teams to drive project delivery',
+      'Built and shipped 3 responsive, client-facing modules using Cursor AI and Firebase Studio.',
+      'Reduced development iteration time by 40% through AI-assisted workflows and agile sprint collaboration.',
+      'Collaborated with cross-functional teams to drive production delivery.',
     ],
     icon: '🚀',
     date: 'Apr 2026 – Jun 2026',
@@ -355,28 +361,57 @@ export const experiences = [
     certificate: '/Certificates/Yuga_Yatra_Internship_Certificate.png',
   },
   {
+    title: 'Full-Stack Development Intern',
+    organization: 'Vaidsys Technologies',
+    description:
+      'Built TaskFlow — a real-time multi-team task management system with WebSocket-powered Kanban board, multi-tenant workspace architecture, and JWT authentication. Deployed on Vercel + Render.',
+    achievements: [
+      'Designed modular workspace APIs for team-level data isolation.',
+      'Built drag-and-drop status flow with real-time socket events.',
+      'Shipped production deployment on Vercel + Render.',
+    ],
+    icon: '💼',
+    date: 'Apr 2026 – May 2026',
+    color: '#6366f1',
+    certificate: '/Certificates/Vaidsys_Internship_Certificate.pdf',
+  },
+  {
     title: 'Peer Mentor',
     organization: 'CodeBird Coding Club',
     description:
-      'Guided fellow students in competitive programming, data structures, and algorithm design. Conducted workshops and mentoring sessions.',
+      'Mentored 20+ students in data structures, algorithms, and full-stack development through guided workshops and contest prep.',
     achievements: [
-      'Mentored peers on DSA fundamentals and contest strategy',
-      'Ran coding practice sessions with guided problem breakdowns',
-      'Supported beginners in improving coding confidence',
+      'Mentored 20+ students in DSA and MERN through technical workshops.',
+      'Ran coding practice sessions with guided problem breakdowns and contest strategy.',
+      'Supported beginners in building real-world full-stack applications.',
     ],
     icon: '👨‍💻',
     date: 'Ongoing',
     color: '#06b6d4',
   },
   {
+    title: 'Hostel Representative',
+    organization: 'University Institute of Technology, BU',
+    description:
+      'Elected representative organizing institutional events, student welfare initiatives, and logistics for over 100 residents.',
+    achievements: [
+      'Organized large-scale events and cultural initiatives for 100+ students.',
+      'Liaised between student body and administration to coordinate operations.',
+      'Managed residential facility improvements and student representation.',
+    ],
+    icon: '🏛️',
+    date: 'Ongoing',
+    color: '#f59e0b',
+  },
+  {
     title: 'NSS Volunteer',
     organization: 'National Service Scheme',
     description:
-      'Participated in community service initiatives, social awareness campaigns, and rural development programs.',
+      'Participated in community service initiatives, social awareness campaigns, and regional development programs.',
     achievements: [
-      'Contributed to local outreach and awareness drives',
-      'Coordinated volunteer activities for community programs',
-      'Supported field events with planning and on-ground execution',
+      'Contributed to regional health, education, and digital literacy awareness campaigns.',
+      'Coordinated volunteer activities and on-ground logistics for community drives.',
+      'Supported social welfare events with event coordination and execution.',
     ],
     icon: '🤝',
     date: 'Ongoing',

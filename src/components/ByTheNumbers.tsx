@@ -12,9 +12,9 @@ const DEFAULT_METRICS = [
     colorRGB: '34, 211, 238', // cyan
   },
   {
-    value: '2',
+    value: '3',
     label: 'Internships',
-    sub: 'Real-world engineering experience.',
+    sub: 'Team Lead & production engineering experience.',
     colorRGB: '251, 191, 36', // amber
   },
   {

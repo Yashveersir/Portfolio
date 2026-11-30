@@ -7,9 +7,9 @@ import { usePortfolioData } from '@/hooks/usePortfolioData';
 
 const DEFAULT_STATS = [
   { value: '8.6', label: 'CGPA', sub: 'Computer Science' },
-  { value: 'MERN', label: 'Specialization', sub: 'Full-Stack Architecture' },
-  { value: '3+', label: 'Live Projects', sub: 'Deployed in production' },
-  { value: '13+', label: 'Certifications', sub: 'Verified credentials' },
+  { value: 'Team Lead', label: 'Leadership', sub: 'Obrive Industries' },
+  { value: '4+', label: 'Live Projects', sub: 'Production Deployed' },
+  { value: '13+', label: 'Certifications', sub: 'Anthropic & IBM Certified' },
 ];
 
 function StatCard({ s, i, mounted, isStatsInView }: { s: any, i: number, mounted: boolean, isStatsInView: boolean }) {
